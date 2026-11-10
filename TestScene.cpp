@@ -21,6 +21,7 @@ void TestScene::Update()
 //•`‰æ
 void TestScene::Draw()
 {
+
 }
 
 //ŠJ•ú
