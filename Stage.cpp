@@ -12,7 +12,7 @@ Stage::~Stage()
 
 void Stage::Initialize()
 {
-	Model::Load("ren.fbx");
+	hModel_ = Model::Load("ren.fbx");
 
 }
 
