@@ -1,4 +1,5 @@
 #include "TestScene.h"
+#include "Stage.h"
 
 //コンストラクタ
 TestScene::TestScene(GameObject * parent)
@@ -9,6 +10,7 @@ TestScene::TestScene(GameObject * parent)
 //初期化
 void TestScene::Initialize()
 {
+	Instantiate<Stage>(this);
 }
 
 //更新
