@@ -1,5 +1,6 @@
 #include "Stage.h"
 #include "Engine\\Model.h"
+#include "Pin.h"
 
 Stage::Stage(GameObject* parent)
 	:GameObject(parent,"Stage"),hModel_(-1)
@@ -13,7 +14,7 @@ Stage::~Stage()
 void Stage::Initialize()
 {
 	hModel_ = Model::Load("ren.fbx");
-
+	Instantiate<Pin>(this);
 }
 
 void Stage::Update()
