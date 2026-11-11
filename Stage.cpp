@@ -23,6 +23,7 @@ void Stage::Initialize()
 
 void Stage::Update()
 {
+	CheckHitStage();
 }
 
 void Stage::Draw()
@@ -41,6 +42,13 @@ void Stage::CheckHitStage()
 	Pin* pin = dynamic_cast<Pin*>(FindObject("Pin"));
 	XMFLOAT3 position = pin->GetPosition();
 
+	float bottomY = pin->position_.y - pin->scale_.y;
+
+	if (bottomY < 0.0f)
+	{
+		//今回のモデルによって値を変更
+		pin->position_.y = 1.0f;
+	}
 }
 
 
