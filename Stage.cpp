@@ -1,6 +1,7 @@
 #include "Stage.h"
 #include "Engine\\Model.h"
 #include "Pin.h"
+#include <string>
 
 Stage::Stage(GameObject* parent)
 	:GameObject(parent,"Stage"),hModel_(-1),
@@ -36,5 +37,10 @@ void Stage::Release()
 
 void Stage::CheckHitStage()
 {
+	//ピンの情報を持ってくる
+	Pin* pin = dynamic_cast<Pin*>(FindObject("Pin"));
+	XMFLOAT3 position = pin->GetPosition();
 
 }
+
+

@@ -10,10 +10,14 @@ public:
     void Update()override;
     void Draw()override;
     void Release()override;
-
+    
     XMFLOAT3 position_;
     XMFLOAT3 rotate_;
     XMFLOAT3 scale_;
+
+    XMFLOAT3 GetPosition() { return position_; }
+    XMFLOAT3 GetRotate() { return rotate_; }
+    XMFLOAT3 GetScale() { return scale_; }
 
 private:
     int hModel_;

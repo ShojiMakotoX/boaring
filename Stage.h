@@ -10,6 +10,7 @@ public:
     void Update()override;
     void Draw()override;
     void Release()override;
+   
     void CheckHitStage();
 
     XMFLOAT3 position_;
