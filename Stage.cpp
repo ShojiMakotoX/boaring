@@ -3,7 +3,10 @@
 #include "Pin.h"
 
 Stage::Stage(GameObject* parent)
-	:GameObject(parent,"Stage"),hModel_(-1)
+	:GameObject(parent,"Stage"),hModel_(-1),
+	position_{ 0.0f,0.0f,0.0f },
+	rotate_{ 0.0f,0.0f,0.0f },
+	scale_{ 1.0f,1.0f,1.0f }
 {
 }
 
