@@ -30,3 +30,8 @@ void Stage::Draw()
 void Stage::Release()
 {
 }
+
+void Stage::CheckHitStage()
+{
+
+}

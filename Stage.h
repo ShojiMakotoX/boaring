@@ -10,6 +10,7 @@ public:
     void Update()override;
     void Draw()override;
     void Release()override;
+    void CheckHitStage();
 
 private:
     int hModel_;
