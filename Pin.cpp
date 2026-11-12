@@ -16,7 +16,7 @@ Pin::~Pin()
 void Pin::Initialize()
 {
 	hModel_ = Model::Load("Pin.fbx");
-	transform_.position_ = { 0.0f,0.0f,1.0f };
+	transform_.position_ = { 0.0f,0.0f,3.0f };
 	
 }
 

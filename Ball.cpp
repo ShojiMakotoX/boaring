@@ -22,7 +22,7 @@ Ball::~Ball()
 void Ball::Initialize()
 {
 	hModel_ = Model::Load("Ball.fbx");
-	transform_.position_ = { 0.0f,1.5f,-6.0f };
+	transform_.position_ = { 0.0f,1.5f,-7.0f };
 	ballState_ = IDLE;
 	speed_ = 0.0f;
 	accel_ = 0.05f;

@@ -43,12 +43,14 @@ void Stage::CheckHitStage()
 	//ピンの情報を持ってくる
 	Pin* pin = dynamic_cast<Pin*>(FindObject("Pin"));
 
-	float bottomY = pin->position_.y - pin->scale_.y;
+	XMFLOAT3 pinPos = pin->GetPosition();
+	XMFLOAT3 pinScale = pin->GetScale();
 
+	float bottomY = pinPos.y - pinScale.y;
 	if (bottomY < 0.0f)
 	{
 		//今回のモデルによって値を変更
-		pin->position_.y = 1.0f;
+		pin->SetPosition(pinPos.x,1.0f, pinPos.z);
 	}
 }
 
