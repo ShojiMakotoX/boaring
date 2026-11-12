@@ -1,6 +1,7 @@
 #include "Stage.h"
 #include "Engine\\Model.h"
 #include "Pin.h"
+#include "Ball.h"
 #include <string>
 
 Stage::Stage(GameObject* parent)
@@ -24,6 +25,7 @@ void Stage::Initialize()
 void Stage::Update()
 {
 	CheckHitStage();
+	CheckHitBall();
 }
 
 void Stage::Draw()
@@ -40,7 +42,6 @@ void Stage::CheckHitStage()
 {
 	//ピンの情報を持ってくる
 	Pin* pin = dynamic_cast<Pin*>(FindObject("Pin"));
-	XMFLOAT3 position = pin->GetPosition();
 
 	float bottomY = pin->position_.y - pin->scale_.y;
 
@@ -48,6 +49,31 @@ void Stage::CheckHitStage()
 	{
 		//今回のモデルによって値を変更
 		pin->position_.y = 1.0f;
+	}
+}
+
+void Stage::CheckHitBall()
+{
+	//オブジェクト取得
+	Pin* pin = dynamic_cast<Pin*>(FindObject("Pin"));
+	Ball* ball = dynamic_cast<Ball*>(FindObject("Ball"));
+
+	//中心座標を取得
+	XMFLOAT3 ballPos = ball->GetPosition();
+	XMFLOAT3 pinPos = pin->GetPosition();
+
+	float dx = ballPos.x - pinPos.x;
+	float dy = ballPos.y - pinPos.y;
+	float dz = ballPos.z - pinPos.z;
+
+	float distance = sqrtf(dx * dx + dy * dy + dz * dz);
+
+	float ballRadius = ball->GetScale().x;
+	float pinRadius = pin->GetScale().x;
+
+	if (distance <= ballRadius + pinRadius)
+	{
+		pin->Invisible();
 	}
 }
 

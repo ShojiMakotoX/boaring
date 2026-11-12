@@ -12,7 +12,7 @@ TestScene::TestScene(GameObject * parent)
 void TestScene::Initialize()
 {
 	Instantiate<Stage>(this);
-	//Instantiate<Ball>(this);
+	Instantiate<Ball>(this);
 }
 
 //XV

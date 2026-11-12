@@ -12,6 +12,7 @@ public:
     void Release()override;
    
     void CheckHitStage();
+    void CheckHitBall();
 
     XMFLOAT3 position_;
     XMFLOAT3 rotate_;

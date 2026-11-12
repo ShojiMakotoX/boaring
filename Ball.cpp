@@ -1,8 +1,17 @@
 #include "Ball.h"
 #include "Engine\\Model.h"
+#include "Engine\\Input.h"
 
 Ball::Ball(GameObject* parent)
-	:GameObject(parent,"Ball"),hModel_(-1)
+	:GameObject(parent,"Ball"),
+	hModel_(-1),
+	position_{ 0.0f,0.0f,0.0f },
+	rotate_{ 0.0f,0.0f,0.0f },
+	scale_{ 1.0f,1.0f,1.0f },
+	ballState_(-1),
+	speed_(0.0f),
+	accel_(0.0f),
+	maxSpeed_(0.0f)
 {
 }
 
@@ -13,11 +22,46 @@ Ball::~Ball()
 void Ball::Initialize()
 {
 	hModel_ = Model::Load("Ball.fbx");
-	transform_.position_ = { 0.0f,1.5f,-5.0f };
+	transform_.position_ = { 0.0f,1.5f,-6.0f };
+	ballState_ = IDLE;
+	speed_ = 0.0f;
+	accel_ = 0.05f;
+	maxSpeed_ = 0.5f;
 }
 
 void Ball::Update()
 {
+	switch (ballState_)
+	{
+	case IDLE:
+		if (Input::IsKey(DIK_RIGHT))
+		{
+			transform_.position_.x += 0.1f;
+		}
+		if (Input::IsKey(DIK_LEFT))
+		{
+			transform_.position_.x -= 0.1f;
+		}
+		//スペースキーを押したらボールが転がるように（仮）
+		if (Input::IsKeyDown(DIK_SPACE))
+		{
+			ballState_ = PITCH;
+			/*transform_.position_.z += 1.0f;*/
+		}
+		break;
+	case PITCH:
+	{
+		speed_ = speed_ + accel_;
+		if (speed_ > maxSpeed_)
+		{
+			speed_ = maxSpeed_;
+		}
+		transform_.position_.z += speed_;
+
+	}
+	break;
+
+	}
 }
 
 void Ball::Draw()

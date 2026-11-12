@@ -1,5 +1,13 @@
 #pragma once
 #include "Engine\\GameObject.h"
+
+enum BALL
+{
+    IDLE,//待機状態
+    PITCH,//ローリング状態
+    BALL_MAX
+};
+
 class Ball :
     public GameObject
 {
@@ -11,9 +19,19 @@ public:
     void Draw()override;
     void Release()override;
 
+    XMFLOAT3 position_;
+    XMFLOAT3 rotate_;
+    XMFLOAT3 scale_;
+
+    XMFLOAT3 GetPosition() { return position_; }
+    XMFLOAT3 GetRotate() { return rotate_; }
+    XMFLOAT3 GetScale() { return scale_; }
+
 private:
     int hModel_;
-
+    int ballState_;//ボールの状態管理
+    float speed_;//ボールのスピード
+    float accel_;//ボールの加速率
+    float maxSpeed_;//最大速度
 
 };
-
