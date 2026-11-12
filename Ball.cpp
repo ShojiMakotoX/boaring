@@ -36,11 +36,11 @@ void Ball::Update()
 	case IDLE:
 		if (Input::IsKey(DIK_RIGHT))
 		{
-			transform_.position_.x += 0.1f;
+			transform_.position_.x += 0.05f;
 		}
 		if (Input::IsKey(DIK_LEFT))
 		{
-			transform_.position_.x -= 0.1f;
+			transform_.position_.x -= 0.05f;
 		}
 		//スペースキーを押したらボールが転がるように（仮）
 		if (Input::IsKeyDown(DIK_SPACE))
