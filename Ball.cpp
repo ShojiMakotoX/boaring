@@ -27,6 +27,8 @@ void Ball::Initialize()
 	speed_ = 0.0f;
 	accel_ = 0.05f;
 	maxSpeed_ = 0.5f;
+	SphereCollider* collision = new SphereCollider(XMFLOAT3(0, 0.0f, 0), 1.5f);
+	AddCollider(collision);
 }
 
 void Ball::Update()
@@ -66,8 +68,7 @@ void Ball::Update()
 
 void Ball::Draw()
 {
-	SphereCollider* collision = new SphereCollider(XMFLOAT3(0, 0.0f, 0), 0.5f);
-	AddCollider(collision);
+	
 	Model::SetTransform(hModel_, transform_);
 	Model::Draw(hModel_);
 }

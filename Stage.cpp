@@ -26,7 +26,7 @@ void Stage::Initialize()
 void Stage::Update()
 {
 	CheckHitStage();
-	CheckHitBall();
+	
 }
 
 void Stage::Draw()
@@ -57,27 +57,28 @@ void Stage::CheckHitStage()
 
 void Stage::CheckHitBall()
 {
-	//オブジェクト取得
-	Pin* pin = dynamic_cast<Pin*>(FindObject("Pin"));
-	Ball* ball = dynamic_cast<Ball*>(FindObject("Ball"));
+	////オブジェクト取得
+	//Pin* pin = dynamic_cast<Pin*>(FindObject("Pin"));
+	//Ball* ball = dynamic_cast<Ball*>(FindObject("Ball"));
 
-	//中心座標を取得
-	XMFLOAT3 ballPos = ball->GetPosition();
-	XMFLOAT3 pinPos = pin->GetPosition();
+	////中心座標を取得
+	//XMFLOAT3 ballPos = ball->GetPosition();
+	//XMFLOAT3 pinPos = pin->GetPosition();
 
-	float dx = ballPos.x - pinPos.x;
-	float dy = ballPos.y - pinPos.y;
-	float dz = ballPos.z - pinPos.z;
+	//float dx = ballPos.x - pinPos.x;
+	//float dy = ballPos.y - pinPos.y;
+	//float dz = ballPos.z - pinPos.z;
 
-	float distance = sqrtf(dx * dx + dy * dy + dz * dz);
+	//float distance = sqrtf(dx * dx + dy * dy + dz * dz);
 
-	float ballRadius = ball->GetScale().x;
-	float pinRadius = pin->GetScale().x;
+	//float ballRadius = ball->GetScale().x;
+	//float pinRadius = pin->GetScale().x;
 
-	if (distance <= ballRadius + pinRadius)
-	{
-		pin->Invisible();
-	}
+	//if (distance <= ballRadius + pinRadius)
+	//{
+	//	pin->Invisible();
+	//}
+
 }
 
 
