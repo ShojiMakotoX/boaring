@@ -34,7 +34,7 @@ void Pin::Update()
 	if (isHit_ == true)
 	{
 		transform_.position_.x += velocity_.x;
-		//transform_.position_.y += velocity_.y;
+		transform_.position_.y += velocity_.y;
 		transform_.position_.z += velocity_.z;
 
 		velocity_.x*= decel;
