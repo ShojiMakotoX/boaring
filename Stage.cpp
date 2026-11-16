@@ -3,6 +3,7 @@
 #include "Pin.h"
 #include "Ball.h"
 #include <string>
+#include "Engine\\SphereCollider.h"
 
 Stage::Stage(GameObject* parent)
 	:GameObject(parent,"Stage"),hModel_(-1),

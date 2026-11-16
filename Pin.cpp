@@ -26,6 +26,8 @@ void Pin::Update()
 
 void Pin::Draw()
 {
+	SphereCollider* collision = new SphereCollider(XMFLOAT3(0, 0.5f, 0), 1.0f);
+	AddCollider(collision);
 	Model::SetTransform(hModel_, transform_);
 	Model::Draw(hModel_);
 }
