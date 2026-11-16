@@ -24,10 +24,9 @@ void Ball::Initialize()
 	hModel_ = Model::Load("Ball.fbx");
 	transform_.position_ = { 0.0f,1.5f,-7.0f };
 	ballState_ = IDLE;
-	speed_ = 0.0f;
-	accel_ = 0.05f;
-	maxSpeed_ = 0.5f;
-	SphereCollider* collision = new SphereCollider(XMFLOAT3(0, 0.0f, 0), 1.5f);
+	speed_ = 0.75f;
+	
+	SphereCollider* collision = new SphereCollider(XMFLOAT3(0, 0.0f, 0), 0.6f);
 	AddCollider(collision);
 }
 
@@ -53,11 +52,6 @@ void Ball::Update()
 		break;
 	case PITCH:
 	{
-		speed_ = speed_ + accel_;
-		if (speed_ > maxSpeed_)
-		{
-			speed_ = maxSpeed_;
-		}
 		transform_.position_.z += speed_;
 
 	}

@@ -18,7 +18,7 @@ void Pin::Initialize()
 {
 	hModel_ = Model::Load("Pin.fbx");
 	transform_.position_ = { 0.0f,0.0f,3.0f };
-	SphereCollider* collision = new SphereCollider(XMFLOAT3(0, 0.5f, 0), 1.0f);
+	SphereCollider* collision = new SphereCollider(XMFLOAT3(0, 0.5f, 0), 0.75f);
 	AddCollider(collision);
 	
 }
