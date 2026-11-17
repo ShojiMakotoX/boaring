@@ -4,10 +4,7 @@
 #include <DirectXMath.h>
 
 Pin::Pin(GameObject* parent)
-	:GameObject(parent,"Pin"),hModel_(-1),
-	position_{0.0f,0.0f,0.0f},
-	rotate_{0.0f,0.0f,0.0f},
-	scale_{1.0f,1.0f,1.0f}
+	:GameObject(parent,"Pin"),hModel_(-1)
 {
 }
 
@@ -18,28 +15,27 @@ Pin::~Pin()
 void Pin::Initialize()
 {
 	hModel_ = Model::Load("Pin.fbx");
-	transform_.position_ = { 0.0f,0.0f,3.0f };
+	transform_.position_ = { 0.0f,0.0f,0.0f };
+	transform_.rotate_ = { 0.0f,0.0f,0.0f };
+	transform_.scale_ = { 1.0f,1.0f,1.0f };
 	SphereCollider* collision = new SphereCollider(XMFLOAT3(0, 0.5f, 0), 0.75f);
 	AddCollider(collision);
 	isHit_ = false;
 	strength_ = 0.05f;
 	velocity_ = { 0.0f,0.0f,0.0f };
-	decel = 0.95f;
+	decel = 0.98f;
+	rotstrength_ = 1.0f;
+	rotMax = 90.0f;
 
 	
 }
 
 void Pin::Update()
 {
+	//ボールとピンが当たったときの動き
 	if (isHit_ == true)
 	{
-		transform_.position_.x += velocity_.x;
-		transform_.position_.y += velocity_.y;
-		transform_.position_.z += velocity_.z;
-
-		velocity_.x*= decel;
-		velocity_.y *= decel;
-		velocity_.z *= decel;
+		HitBall();
 	}
 }
 
@@ -86,7 +82,31 @@ void Pin::KnockBack(GameObject* pTarget)
 	//強さをかける
 	direction = XMVectorScale(direction,strength_);
 
-	 XMStoreFloat3(&velocity_,direction);
+	XMStoreFloat3(&velocity_,direction);
+}
+
+void Pin::HitBall()
+{
+	//物理演算の距離についての情報
+	transform_.position_.x += velocity_.x;
+	transform_.position_.y += velocity_.y;
+	transform_.position_.z += velocity_.z;
+
+	//ピンの回転についての情報
+	if (transform_.rotate_.x < rotMax)
+	{
+		transform_.rotate_.x += rotstrength_;
+	}
+	else if (transform_.rotate_.x > rotMax)
+	{
+		transform_.rotate_.x =rotMax;
+	}
+
+	velocity_.x *= decel;
+	velocity_.y *= decel;
+	velocity_.z *= decel;
+
+
 }
 
 
