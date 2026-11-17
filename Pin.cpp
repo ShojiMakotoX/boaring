@@ -4,7 +4,16 @@
 #include <DirectXMath.h>
 
 Pin::Pin(GameObject* parent)
-	:GameObject(parent,"Pin"),hModel_(-1)
+	:GameObject(parent,"Pin"),
+	hModel_(-1),
+	strength_(0.05f),
+	velocity_{0.0f,0.0f,0.0f},
+	decel(0.98f),
+	rotstrength_(1.0f),
+	rotMax(90.0f),
+	position_{ 0.0f,0.0f,0.0f },
+	rotate_{ 0.0f,0.0f,0.0f },
+	scale_{ 1.0f,1.0f,1.0f }
 {
 }
 
@@ -21,13 +30,6 @@ void Pin::Initialize()
 	SphereCollider* collision = new SphereCollider(XMFLOAT3(0, 0.5f, 0), 0.75f);
 	AddCollider(collision);
 	isHit_ = false;
-	strength_ = 0.05f;
-	velocity_ = { 0.0f,0.0f,0.0f };
-	decel = 0.98f;
-	rotstrength_ = 1.0f;
-	rotMax = 90.0f;
-
-	
 }
 
 void Pin::Update()
