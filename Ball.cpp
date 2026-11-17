@@ -24,7 +24,7 @@ void Ball::Initialize()
 	hModel_ = Model::Load("Ball.fbx");
 	transform_.position_ = { 0.0f,1.5f,-7.0f };
 	ballState_ = IDLE;
-	speed_ = 0.75f;
+	speed_ = 0.3f;
 	
 	SphereCollider* collision = new SphereCollider(XMFLOAT3(0, 0.0f, 0), 0.6f);
 	AddCollider(collision);
