@@ -6,10 +6,10 @@
 Pin::Pin(GameObject* parent)
 	:GameObject(parent,"Pin"),
 	hModel_(-1),
-	strength_(0.05f),
+	strength_(0.2f),
 	velocity_{0.0f,0.0f,0.0f},
 	decel(0.98f),
-	rotstrength_(1.5f),
+	rotstrength_(1.0f),
 	rotMax(90.0f)
 {
 }
@@ -24,7 +24,7 @@ void Pin::Initialize()
 	transform_.position_ = { 0.0f,0.0f,0.0f };
 	transform_.rotate_ = { 0.0f,0.0f,0.0f };
 	transform_.scale_ = { 1.0f,1.0f,1.0f };
-	SphereCollider* collision = new SphereCollider(XMFLOAT3(0, 0.5f, 0), 0.6f);
+	SphereCollider* collision = new SphereCollider(XMFLOAT3(0, 0.45f, 0), 0.55f);
 	AddCollider(collision);
 	isHit_ = false;
 }
@@ -100,6 +100,15 @@ void Pin::HitBall()
 	{
 		transform_.rotate_.x =rotMax;
 	}
+	/*if (transform_.rotate_.z < rotMax)
+	{
+		transform_.rotate_.z += rotstrength_;
+	}
+	else if (transform_.rotate_.z > rotMax)
+	{
+		transform_.rotate_.z = rotMax;
+	}*/
+
 
 	velocity_.x *= decel;
 	velocity_.y *= decel;
