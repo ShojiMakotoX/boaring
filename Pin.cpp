@@ -6,11 +6,15 @@
 Pin::Pin(GameObject* parent)
 	:GameObject(parent,"Pin"),
 	hModel_(-1),
+	pinHitState_(-1),
 	strength_(0.15f),
 	velocity_{0.0f,0.0f,0.0f},
 	decel(0.98f),
 	rotstrength_(1.0f),
-	rotMax(90.0f)
+	rotMaxX(90.0f),
+	rotMaxZ(45.0f),
+	rotMinZ(-45.0f),
+	sideHitThreshold_(0.3f)
 {
 }
 
@@ -82,6 +86,19 @@ void Pin::KnockBack(GameObject* pTarget)
 	direction = XMVectorScale(direction,strength_);
 
 	XMStoreFloat3(&velocity_,direction);
+
+	if (dx <= -sideHitThreshold_)
+	{
+		pinHitState_ = HitRight;
+	}
+	else if (dx >= sideHitThreshold_)
+	{
+		pinHitState_ = HitLeft;
+	}
+	else
+	{
+		pinHitState_ = HitFront;
+	}
 }
 
 void Pin::HitBall()
@@ -91,24 +108,60 @@ void Pin::HitBall()
 	transform_.position_.y += velocity_.y;
 	transform_.position_.z += velocity_.z;
 
-	//ピンの回転についての情報
-	if (transform_.rotate_.x < rotMax)
+	switch (pinHitState_)
 	{
-		transform_.rotate_.x += rotstrength_;
-	}
-	else if (transform_.rotate_.x > rotMax)
-	{
-		transform_.rotate_.x =rotMax;
-	}
-	/*if (transform_.rotate_.z < rotMax)
-	{
-		transform_.rotate_.z += rotstrength_;
-	}
-	else if (transform_.rotate_.z > rotMax)
-	{
-		transform_.rotate_.z = rotMax;
-	}*/
+	case HitRight:
+		//ピンの回転についての情報
+		if (transform_.rotate_.x < rotMaxX)
+		{
+			transform_.rotate_.x += rotstrength_;
+		}
+		else if (transform_.rotate_.x > rotMaxX)
+		{
+			transform_.rotate_.x = rotMaxX;
+		}
 
+		if (transform_.rotate_.z < rotMaxZ)
+		{
+			transform_.rotate_.z += rotstrength_;
+		}
+		else if (transform_.rotate_.z > rotMaxZ)
+		{
+			transform_.rotate_.z = rotMaxZ;
+		}
+		break;
+	case HitFront:
+		//ピンの回転についての情報
+		if (transform_.rotate_.x < rotMaxX)
+		{
+			transform_.rotate_.x += rotstrength_;
+		}
+		else if (transform_.rotate_.x > rotMaxX)
+		{
+			transform_.rotate_.x = rotMaxX;
+		}
+		break;
+	case HitLeft:
+		//ピンの回転についての情報
+		if (transform_.rotate_.x < rotMaxX)
+		{
+			transform_.rotate_.x += rotstrength_;
+		}
+		else if (transform_.rotate_.x > rotMaxX)
+		{
+			transform_.rotate_.x = rotMaxX;
+		}
+
+		if (transform_.rotate_.z > rotMinZ)
+		{
+			transform_.rotate_.z -= rotstrength_;
+		}
+		else if (transform_.rotate_.z < rotMinZ)
+		{
+			transform_.rotate_.z = rotMinZ;
+		}
+		break;
+	}
 
 	velocity_.x *= decel;
 	velocity_.y *= decel;

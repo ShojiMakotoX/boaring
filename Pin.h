@@ -1,6 +1,15 @@
 #pragma once
 #include "Engine\\GameObject.h"
 
+//ピンがヒットしたときに応じて変える
+enum PinHit
+{
+    HitRight,
+    HitFront,
+    HitLeft,
+    Hit_MAX
+};
+
 class Pin :
     public GameObject
 {
@@ -27,12 +36,16 @@ public:
 
 private:
     int hModel_;
+    int pinHitState_;//ピンの倒れるときの状態
     XMFLOAT3 velocity_;//ピンの移動速度
     bool isHit_;//衝突済みかどうか
     float strength_;//強さ
-    XMFLOAT3 direction_;//方向
+    float sideHitThreshold_;//左右からのヒットを判定する閾値
     float decel;//減速スピード
     float rotstrength_;//回転時の強さ
-    float rotMax;
+    float rotMaxX;//X軸回転の最大
+    float rotMaxZ;//Z軸回転の最大(プラス）
+    float rotMinZ;//Z軸回転の最大（マイナス）
+
 };
 
