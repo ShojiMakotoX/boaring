@@ -6,7 +6,7 @@
 Pin::Pin(GameObject* parent)
 	:GameObject(parent,"Pin"),
 	hModel_(-1),
-	strength_(0.2f),
+	strength_(0.15f),
 	velocity_{0.0f,0.0f,0.0f},
 	decel(0.98f),
 	rotstrength_(1.0f),
