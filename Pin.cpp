@@ -9,11 +9,8 @@ Pin::Pin(GameObject* parent)
 	strength_(0.05f),
 	velocity_{0.0f,0.0f,0.0f},
 	decel(0.98f),
-	rotstrength_(1.0f),
-	rotMax(90.0f),
-	position_{ 0.0f,0.0f,0.0f },
-	rotate_{ 0.0f,0.0f,0.0f },
-	scale_{ 1.0f,1.0f,1.0f }
+	rotstrength_(1.5f),
+	rotMax(90.0f)
 {
 }
 
@@ -27,7 +24,7 @@ void Pin::Initialize()
 	transform_.position_ = { 0.0f,0.0f,0.0f };
 	transform_.rotate_ = { 0.0f,0.0f,0.0f };
 	transform_.scale_ = { 1.0f,1.0f,1.0f };
-	SphereCollider* collision = new SphereCollider(XMFLOAT3(0, 0.5f, 0), 0.75f);
+	SphereCollider* collision = new SphereCollider(XMFLOAT3(0, 0.5f, 0), 0.6f);
 	AddCollider(collision);
 	isHit_ = false;
 }
