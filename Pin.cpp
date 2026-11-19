@@ -2,15 +2,16 @@
 #include "Engine\\Model.h"
 #include "Ball.h"
 #include <DirectXMath.h>
+//#include "PinManager.h"
 
 Pin::Pin(GameObject* parent)
 	:GameObject(parent,"Pin"),
 	hModel_(-1),
 	pinHitState_(-1),
-	strength_(0.15f),
+	strength_(0.25f),
 	velocity_{0.0f,0.0f,0.0f},
-	decel(0.98f),
-	rotstrength_(1.0f),
+	decel(0.95f),
+	rotstrength_(10.0f),
 	rotMaxX(90.0f),
 	rotMaxZ(45.0f),
 	rotMinZ(-45.0f),

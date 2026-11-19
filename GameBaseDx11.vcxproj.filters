@@ -99,6 +99,7 @@
     <ClCompile Include="Stage.cpp" />
     <ClCompile Include="Pin.cpp" />
     <ClCompile Include="Ball.cpp" />
+    <ClCompile Include="PinManager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Engine\BoxCollider.h">
@@ -174,6 +175,7 @@
     <ClInclude Include="Stage.h" />
     <ClInclude Include="Pin.h" />
     <ClInclude Include="Ball.h" />
+    <ClInclude Include="PinManager.h" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="Assets\Shader\Simple2D.hlsl">
