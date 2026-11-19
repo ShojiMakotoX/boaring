@@ -1,4 +1,5 @@
 #include "PinManager.h"
+#include "Pin.h"
 
 PinManager::PinManager(GameObject* parent)
 	:GameObject(parent,"PinManager"),
@@ -17,6 +18,19 @@ void PinManager::Initialize()
 		Pin* pin = new Pin(this);
 
 		pin->Initialize();
+		if (i == 0)
+		{
+			pin->SetPosition(XMFLOAT3(0.0f, 0.0f, 2.0f));
+		}
+		if (i == 1)
+		{
+			pin->SetPosition(XMFLOAT3(1.0f, 0.0f, 3.0f));
+		}
+		if (i == 2)
+		{
+			pin->SetPosition(XMFLOAT3(-1.0f, 0.0f, 3.0f));
+		}
+
 		pins_.push_back(pin);
 		
 	}

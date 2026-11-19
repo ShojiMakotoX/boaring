@@ -2,7 +2,6 @@
 #include "Engine\\Model.h"
 #include "Ball.h"
 #include <DirectXMath.h>
-//#include "PinManager.h"
 
 Pin::Pin(GameObject* parent)
 	:GameObject(parent,"Pin"),
@@ -32,6 +31,7 @@ void Pin::Initialize()
 	BoxCollider* collision = new BoxCollider(XMFLOAT3(0.0f,0.75f,0.0f),XMFLOAT3(1.0f,1.5f,1.0f));
 	AddCollider(collision);
 	isHit_ = false;
+	
 }
 
 void Pin::Update()

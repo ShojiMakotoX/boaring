@@ -4,6 +4,7 @@
 #include "Ball.h"
 #include <string>
 #include "Engine\\SphereCollider.h"
+#include "PinManager.h"
 
 Stage::Stage(GameObject* parent)
 	:GameObject(parent,"Stage"),hModel_(-1),
@@ -21,6 +22,7 @@ void Stage::Initialize()
 {
 	hModel_ = Model::Load("ren.fbx");
 	Instantiate<Pin>(this);
+	Instantiate<PinManager>(this);
 }
 
 void Stage::Update()
