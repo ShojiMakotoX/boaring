@@ -40,7 +40,7 @@ private:
     XMFLOAT3 velocity_;//ピンの移動速度
     bool isHit_;//衝突済みかどうか
     float strength_;//強さ
-    float sideHitThreshold_;//左右からのヒットを判定する閾値
+    float sideHitThreshold_;//左右からのヒットを判定する閾値(これによって、吹っ飛ぶ方向を管理する）
     float decel;//減速スピード
     float rotstrength_;//回転時の強さ
     float rotMaxX;//X軸回転の最大

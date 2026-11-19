@@ -28,7 +28,7 @@ void Pin::Initialize()
 	transform_.position_ = { 0.0f,0.0f,0.0f };
 	transform_.rotate_ = { 0.0f,0.0f,0.0f };
 	transform_.scale_ = { 1.0f,1.0f,1.0f };
-	SphereCollider* collision = new SphereCollider(XMFLOAT3(0, 0.45f, 0), 0.55f);
+	BoxCollider* collision = new BoxCollider(XMFLOAT3(0.0f,0.75f,0.0f),XMFLOAT3(1.0f,1.5f,1.0f));
 	AddCollider(collision);
 	isHit_ = false;
 }
