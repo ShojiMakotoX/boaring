@@ -21,7 +21,7 @@ Stage::~Stage()
 void Stage::Initialize()
 {
 	hModel_ = Model::Load("ren.fbx");
-	Instantiate<Pin>(this);
+	//Instantiate<Pin>(this);
 	Instantiate<PinManager>(this);
 }
 
@@ -44,17 +44,31 @@ void Stage::Release()
 void Stage::CheckHitStage()
 {
 	//ピンの情報を持ってくる
-	Pin* pin = dynamic_cast<Pin*>(FindObject("Pin"));
+	PinManager* pinManager = dynamic_cast<PinManager*>(FindObject("PinManager"));
 
-	XMFLOAT3 pinPos = pin->GetPosition();
-	XMFLOAT3 pinScale = pin->GetScale();
-
-	float bottomY = pinPos.y - pinScale.y;
-	if (bottomY < 0.0f)
+	if (pinManager == nullptr)
 	{
-		//今回のモデルによって値を変更
-		pin->SetPosition(pinPos.x,1.0f, pinPos.z);
+		return;
 	}
+
+	vector<Pin*> pins = pinManager->GetPins();
+
+	for (int i = 0;i < pins.size();i++)
+	{
+		Pin* pin = pins[i];
+
+		XMFLOAT3 pinPos = pin->GetPosition();
+		XMFLOAT3 pinScale = pin->GetScale();
+
+		float bottomY = pinPos.y - pinScale.y;
+		if (bottomY < 0.0f)
+		{
+			//今回のモデルによって値を変更
+			pin->SetPosition(pinPos.x, 1.0f, pinPos.z);
+		}
+	}
+
+	
 }
 
 void Stage::CheckHitBall()

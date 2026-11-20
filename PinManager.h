@@ -17,6 +17,8 @@ public:
     void Draw()override;
     void Release()override;
 
+    vector <Pin*> GetPins();
+
 private:
     vector<Pin*>pins_;//複数のピンを保持
     const int PIN_COUNT;//最大ピン（最終的には10になる予定（WiiSportsResortみたいに100ピンボウリングはできたらかなぁ）

@@ -13,22 +13,26 @@ PinManager::~PinManager()
 
 void PinManager::Initialize()
 {
+	
+	
+	
 	for (int i = 0;i < PIN_COUNT;i++)
 	{
 		Pin* pin = new Pin(this);
 
+
 		pin->Initialize();
 		if (i == 0)
 		{
-			pin->SetPosition(XMFLOAT3(0.0f, 0.0f, 2.0f));
+			pin->SetPosition(XMFLOAT3(0.0f, 0.0f, 0.0f));
 		}
 		if (i == 1)
 		{
-			pin->SetPosition(XMFLOAT3(1.0f, 0.0f, 3.0f));
+			pin->SetPosition(XMFLOAT3(1.0f, 0.0f, 1.0f));
 		}
 		if (i == 2)
 		{
-			pin->SetPosition(XMFLOAT3(-1.0f, 0.0f, 3.0f));
+			pin->SetPosition(XMFLOAT3(-1.0f, 0.0f, 1.0f));
 		}
 
 		pins_.push_back(pin);
@@ -61,3 +65,9 @@ void PinManager::Release()
 	}
 	pins_.clear();
 }
+
+vector<Pin*> PinManager::GetPins()
+{
+	return pins_;
+}
+
