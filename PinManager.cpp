@@ -52,7 +52,7 @@ void PinManager::Draw()
 {
 	for (int i = 0;i < PIN_COUNT;i++)
 	{
-		pins_[i]->Draw();
+		pins_[i]->DrawSub();
 	}
 }
 
