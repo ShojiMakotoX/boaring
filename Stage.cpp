@@ -74,28 +74,17 @@ void Stage::CheckHitStage()
 
 void Stage::CheckHitBall()
 {
-	////オブジェクト取得
-	//Pin* pin = dynamic_cast<Pin*>(FindObject("Pin"));
-	//Ball* ball = dynamic_cast<Ball*>(FindObject("Ball"));
+	//ステージ側で当たり判定
+	Ball* ball = dynamic_cast<Ball*>(FindObject("Ball"));
+	PinManager* pinManager = dynamic_cast<PinManager*>(FindObject("PinManager"));
 
-	////中心座標を取得
-	//XMFLOAT3 ballPos = ball->GetPosition();
-	//XMFLOAT3 pinPos = pin->GetPosition();
+	vector<Pin*> pins = pinManager->GetPins();
 
-	//float dx = ballPos.x - pinPos.x;
-	//float dy = ballPos.y - pinPos.y;
-	//float dz = ballPos.z - pinPos.z;
-
-	//float distance = sqrtf(dx * dx + dy * dy + dz * dz);
-
-	//float ballRadius = ball->GetScale().x;
-	//float pinRadius = pin->GetScale().x;
-
-	//if (distance <= ballRadius + pinRadius)
-	//{
-	//	pin->Invisible();
-	//}
-
+	for (int i = 0;i < pins.size();i++)
+	{
+		Pin* pin = pins[i];
+		pin->Collision(ball);
+	}
 }
 
 
