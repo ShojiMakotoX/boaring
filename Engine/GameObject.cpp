@@ -299,21 +299,13 @@ void GameObject::UpdateSub()
 	for (auto it = childList_.begin(); it != childList_.end(); it++)
 	{
 		(*it)->UpdateSub();
-	}
 
-	for (auto it = childList_.begin(); it != childList_.end();)
-	{
-		if ((*it)->IsDead() == true)
+
+		for (auto other = std::next(it);other != childList_.end();other++)
 		{
-			(*it)->ReleaseSub();
-			SAFE_DELETE(*it);
-			it = childList_.erase(it);
-		}
-		else
-		{
-			//“–‚½‚è”»’è
-			(*it)->Collision(GetParent());
-			it++;
+			(*it)->Collision(*other);
+			(*other)->Collision(*it);
+			
 		}
 	}
 }

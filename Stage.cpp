@@ -23,6 +23,7 @@ void Stage::Initialize()
 	hModel_ = Model::Load("ren.fbx");
 	//Instantiate<Pin>(this);
 	Instantiate<PinManager>(this);
+	Instantiate<Ball>(this);
 }
 
 void Stage::Update()

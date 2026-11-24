@@ -44,7 +44,7 @@ void PinManager::Update()
 {
 	for (int i = 0;i < PIN_COUNT;i++)
 	{
-		pins_[i]->Update();
+		pins_[i]->UpdateSub();
 	}
 }
 
@@ -60,7 +60,7 @@ void PinManager::Release()
 {
 	for (int i = 0;i < PIN_COUNT;i++)
 	{
-		pins_[i]->Release();
+		pins_[i]->ReleaseSub();
 		delete pins_[i];//メモリを空に
 	}
 	pins_.clear();
