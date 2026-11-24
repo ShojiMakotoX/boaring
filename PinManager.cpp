@@ -13,15 +13,14 @@ PinManager::~PinManager()
 
 void PinManager::Initialize()
 {
-	
-	
-	
+		
 	for (int i = 0;i < PIN_COUNT;i++)
 	{
 		Pin* pin = new Pin(this);
 
 
-		pin->Initialize();
+		pin->Pin::Initialize();
+
 		if (i == 0)
 		{
 			pin->SetPosition(XMFLOAT3(0.0f, 0.0f, 0.0f));
@@ -34,6 +33,7 @@ void PinManager::Initialize()
 		{
 			pin->SetPosition(XMFLOAT3(-1.0f, 0.0f, 1.0f));
 		}
+		
 
 		pins_.push_back(pin);
 		
