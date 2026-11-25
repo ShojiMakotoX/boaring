@@ -101,7 +101,7 @@ void Collider::Draw(XMFLOAT3 position,XMFLOAT3 rotate)
 	XMFLOAT3 rotatedCenter;
 	XMStoreFloat3(&rotatedCenter, center);
 
-	transform.position_ = XMFLOAT3(Transform::Float3Add);
+	transform.position_ = Transform::Float3Add(position,rotatedCenter);
 	transform.rotate_ = XMFLOAT3(rotate.x , rotate.y , rotate.z );
 	transform.scale_ = size_;
 	transform.Calclation();
