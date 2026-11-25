@@ -45,6 +45,7 @@ void PinManager::Update()
 	for (int i = 0;i < PIN_COUNT;i++)
 	{
 		pins_[i]->UpdateSub();
+		
 	}
 }
 

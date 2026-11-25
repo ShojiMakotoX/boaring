@@ -243,7 +243,7 @@ void GameObject::Collision(GameObject * pTarget)
 	//1つのオブジェクトが複数のコリジョン情報を持ってる場合もあるので二重ループ
 	for (auto i = this->colliderList_.begin(); i != this->colliderList_.end(); i++)
 	{
-		for (auto j = pTarget->colliderList_.begin(); j != pTarget->colliderList_.end(); j++)
+ 		for (auto j = pTarget->colliderList_.begin(); j != pTarget->colliderList_.end(); j++)
 		{
 			if ((*i)->IsHit(*j))
 			{

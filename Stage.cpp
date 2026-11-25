@@ -29,6 +29,7 @@ void Stage::Initialize()
 void Stage::Update()
 {
 	CheckHitStage();
+	CheckHitBall();
 	
 }
 
@@ -83,7 +84,7 @@ void Stage::CheckHitBall()
 	for (int i = 0;i < pins.size();i++)
 	{
 		Pin* pin = pins[i];
-		pin->Collision(ball);
+		pins[i]->Collision(ball);
 	}
 }
 
