@@ -3,7 +3,7 @@
 
 PinManager::PinManager(GameObject* parent)
 	:GameObject(parent,"PinManager"),
-	PIN_COUNT(3)
+	PIN_COUNT(10)
 {
 }
 
@@ -27,12 +27,41 @@ void PinManager::Initialize()
 		}
 		if (i == 1)
 		{
-			pin->SetPosition(XMFLOAT3(1.0f, 0.0f, 1.0f));
+			pin->SetPosition(XMFLOAT3(0.5f, 0.0f, 0.5f));
 		}
 		if (i == 2)
 		{
+			pin->SetPosition(XMFLOAT3(-0.5f, 0.0f, 0.5f));
+		}
+		if (i == 3)
+		{
 			pin->SetPosition(XMFLOAT3(-1.0f, 0.0f, 1.0f));
 		}
+		if (i == 4)
+		{
+			pin->SetPosition(XMFLOAT3(0.0f, 0.0f, 1.0f));
+		}
+		if (i == 5)
+		{
+			pin->SetPosition(XMFLOAT3(1.0f, 0.0f, 1.0f));
+		}
+		if (i == 6)
+		{
+			pin->SetPosition(XMFLOAT3(-1.5f, 0.0f, 1.5f));
+		}
+		if (i == 7)
+		{
+			pin->SetPosition(XMFLOAT3(-0.5f, 0.0f, 1.5f));
+		}
+		if (i == 8)
+		{
+			pin->SetPosition(XMFLOAT3(0.5f, 0.0f, 1.5f));
+		}
+		if (i == 9)
+		{
+			pin->SetPosition(XMFLOAT3(1.5f, 0.0f, 1.5f));
+		}
+		
 		
 
 		pins_.push_back(pin);
