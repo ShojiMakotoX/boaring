@@ -89,7 +89,19 @@ bool Collider::IsHitCircleVsCircle(SphereCollider* circleA, SphereCollider* circ
 void Collider::Draw(XMFLOAT3 position,XMFLOAT3 rotate)
 {
 	Transform transform;
-	transform.position_ = XMFLOAT3(position.x + center_.x, position.y + center_.y, position.z + center_.z);
+
+	//回転行列を作成
+	XMMATRIX rotMatrix = XMMatrixRotationRollPitchYaw(rotate.x,rotate.y,rotate.z);
+	//Colliderの中心位置をベクトルに
+	XMVECTOR center = XMVectorSet(center_.x, center_.y, center_.z, 1.0f);
+	//中心座標回転
+	center = XMVector3TransformCoord(center, rotMatrix);
+
+	//ベクトルからXMFLOAT3へ
+	XMFLOAT3 rotatedCenter;
+	XMStoreFloat3(&rotatedCenter, center);
+
+	transform.position_ = XMFLOAT3(Transform::Float3Add);
 	transform.rotate_ = XMFLOAT3(rotate.x , rotate.y , rotate.z );
 	transform.scale_ = size_;
 	transform.Calclation();
