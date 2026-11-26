@@ -26,7 +26,7 @@ void Ball::Initialize()
 	ballState_ = IDLE;
 	speed_ = 0.3f;
 	
-	SphereCollider* collision = new SphereCollider(XMFLOAT3(0, 0.0f, 0), 0.55f);
+	SphereCollider* collision = new SphereCollider(XMFLOAT3(0, 0.0f, 0), 0.5f);
 	AddCollider(collision);
 }
 
