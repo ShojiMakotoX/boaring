@@ -11,7 +11,8 @@ Score::Score(GameObject* parent)
 	score_(0),
 	highscore_(0),
 	Frame_(5),
-	pins(-1)
+	pins(-1),
+	isHit_(false)
 {
 }
 
@@ -44,4 +45,7 @@ void Score::ScoreCount(GameObject* pTarget)
 		return;
 
 	vector<Pin*> pins = pinManager->GetPins();
+	
+	
 }
+
