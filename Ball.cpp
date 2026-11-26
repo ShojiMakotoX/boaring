@@ -3,7 +3,7 @@
 #include "Engine\\Input.h"
 
 Ball::Ball(GameObject* parent)
-	:GameObject(parent,"Ball"),
+	:GameObject(parent, "Ball"),
 	hModel_(-1),
 	position_{ 0.0f,0.0f,0.0f },
 	rotate_{ 0.0f,0.0f,0.0f },
@@ -11,7 +11,8 @@ Ball::Ball(GameObject* parent)
 	ballState_(-1),
 	speed_(0.0f),
 	accel_(0.0f),
-	maxSpeed_(0.0f)
+	maxSpeed_(0.0f),
+	ballThrow_(2)
 {
 }
 
@@ -62,7 +63,6 @@ void Ball::Update()
 
 void Ball::Draw()
 {
-	
 	Model::SetTransform(hModel_, transform_);
 	Model::Draw(hModel_);
 }

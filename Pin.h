@@ -47,5 +47,6 @@ private:
     float rotMaxZ;//Z軸回転の最大(プラス）
     float rotMinZ;//Z軸回転の最大（マイナス）
 
+
 };
 

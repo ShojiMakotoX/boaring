@@ -168,6 +168,7 @@ void Pin::HitBall()
 	velocity_.y *= decel;
 	velocity_.z *= decel;
 
+	
 
 }
 

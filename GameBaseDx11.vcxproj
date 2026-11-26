@@ -163,6 +163,7 @@
     <ClCompile Include="Engine\Transform.cpp" />
     <ClCompile Include="Pin.cpp" />
     <ClCompile Include="PinManager.cpp" />
+    <ClCompile Include="Score.cpp" />
     <ClCompile Include="Stage.cpp" />
     <ClCompile Include="TestScene.cpp" />
   </ItemGroup>
@@ -193,6 +194,7 @@
     <ClInclude Include="Engine\Transform.h" />
     <ClInclude Include="Pin.h" />
     <ClInclude Include="PinManager.h" />
+    <ClInclude Include="Score.h" />
     <ClInclude Include="Stage.h" />
     <ClInclude Include="TestScene.h" />
   </ItemGroup>

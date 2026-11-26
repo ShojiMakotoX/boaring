@@ -33,5 +33,6 @@ private:
     float speed_;//ボールのスピード
     float accel_;//ボールの加速率
     float maxSpeed_;//最大速度
+    int ballThrow_;//ボールを何回投げられるか
 
 };

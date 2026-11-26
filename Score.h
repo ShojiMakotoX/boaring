@@ -1,0 +1,21 @@
+#pragma once
+#include "Engine\\GameObject.h"
+class Score :
+    public GameObject
+{
+public:
+    Score(GameObject* parent);
+    ~Score();
+    void Initialize()override;
+    void Update()override;
+    void Draw()override;
+    void Release()override;
+    void ScoreCount(GameObject* pTarget);
+private:
+    int score_;//スコア（得点を加算していくもの）
+    int highscore_;//ハイスコア（2回目以降に役立つ）
+    int Frame_;//何フレーム投げるか（ボウリングだと10だけど…）
+    int pins;//GetPins（）の戻り値を受け取る変数用意
+
+};
+
