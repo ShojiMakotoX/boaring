@@ -14,7 +14,8 @@ Pin::Pin(GameObject* parent)
 	rotMaxX(90.0f),
 	rotMaxZ(45.0f),
 	rotMinZ(-45.0f),
-	sideHitThreshold_(0.3f)
+	sideHitThreshold_(0.3f),
+	STOP_VELOCITY_THRESHOLD(0.001f)
 {
 }
 
@@ -169,7 +170,19 @@ void Pin::HitBall()
 	velocity_.y *= decel;
 	velocity_.z *= decel;
 
-	
+	if (abs(velocity_.x) < STOP_VELOCITY_THRESHOLD)
+	{
+		velocity_.x = 0.0f;
+	}
+	if (abs(velocity_.y) < STOP_VELOCITY_THRESHOLD)
+	{
+		velocity_.y = 0.0f;
+	}if (abs(velocity_.z) <STOP_VELOCITY_THRESHOLD)
+	{
+		velocity_.z = 0.0f;
+	}
+
+
 
 }
 
