@@ -40,6 +40,7 @@ void Pin::Update()
 	if (isHit_ == true)
 	{
 		HitBall();
+		
 	}
 }
 
@@ -170,6 +171,51 @@ void Pin::HitBall()
 
 	
 
+}
+
+bool Pin::IsMoving()
+{
+	if (velocity_.x != 0.0f ||
+		velocity_.y != 0.0f ||
+		velocity_.z != 0.0f)
+	{
+		return true;
+	}
+
+	//ピンごとの回転によって停止を判断する
+	switch (pinHitState_)
+	{
+	case HitRight:
+	{
+		if (transform_.rotate_.x < rotMaxX || transform_.rotate_.z <rotMaxZ)
+		{
+			return true;
+		}
+		
+	}
+	break;
+	case HitFront:
+	{
+		if (transform_.rotate_.x < rotMaxX)
+		{
+			return true;
+		}
+		
+	}
+	break;
+	case HitLeft:
+	{
+		if (transform_.rotate_.x < rotMaxX || transform_.rotate_.z > rotMinZ)
+		{
+			return true;
+		}
+		
+	}
+	break;
+
+	}
+
+	return false;
 }
 
 

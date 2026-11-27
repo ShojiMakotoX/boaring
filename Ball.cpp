@@ -1,6 +1,7 @@
 #include "Ball.h"
 #include "Engine\\Model.h"
 #include "Engine\\Input.h"
+#include "PinManager.h"
 
 Ball::Ball(GameObject* parent)
 	:GameObject(parent, "Ball"),
@@ -12,7 +13,8 @@ Ball::Ball(GameObject* parent)
 	speed_(0.0f),
 	accel_(0.0f),
 	maxSpeed_(0.0f),
-	ballThrow_(2)
+	ballThrow_(2),
+	ballMax_(20.0f)
 {
 }
 
@@ -55,10 +57,38 @@ void Ball::Update()
 	{
 		transform_.position_.z += speed_;
 
-	}
-	break;
+		if (transform_.position_.z >= ballMax_)
+		{
+			ballState_ = THROW_END;
+		}
+		break;
 
 	}
+	
+
+	case THROW_END:
+	{
+		PinManager* pinManager = dynamic_cast<PinManager*>(FindObject("PinManager"));
+
+		if (pinManager == nullptr)
+		{
+			return;
+		}
+		if (pinManager->IsMoving() == true)
+		{
+			
+		}
+		else
+		{
+			transform_.position_ = { 0.0f,1.5f,-7.0f };
+			ballState_ = IDLE;
+		}
+		break;
+		
+	}
+
+	}
+	
 }
 
 void Ball::Draw()

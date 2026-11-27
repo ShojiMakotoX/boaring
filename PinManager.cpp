@@ -96,6 +96,18 @@ void PinManager::Release()
 	pins_.clear();
 }
 
+bool PinManager::IsMoving()
+{
+	for (int i = 0;i < PIN_COUNT;i++)
+	{
+		if (pins_[i]->IsMoving())
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
 vector<Pin*> PinManager::GetPins()
 {
 	return pins_;

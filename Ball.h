@@ -5,6 +5,7 @@ enum BALL
 {
     IDLE,//待機状態
     PITCH,//ローリング状態
+    THROW_END,//ボールの投球完了（1回目）
     BALL_MAX
 };
 
@@ -34,5 +35,6 @@ private:
     float accel_;//ボールの加速率
     float maxSpeed_;//最大速度
     int ballThrow_;//ボールを何回投げられるか
+    float ballMax_;
 
 };

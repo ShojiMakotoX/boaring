@@ -27,6 +27,8 @@ public:
     void KnockBack(GameObject* pTarget);//ピンの吹き飛ばし処理
     void HitBall();
 
+    bool IsMoving();
+
     XMFLOAT3 position_;
     XMFLOAT3 rotate_;
     XMFLOAT3 scale_;

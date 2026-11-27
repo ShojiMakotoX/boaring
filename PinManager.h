@@ -17,6 +17,8 @@ public:
     void Draw()override;
     void Release()override;
 
+    bool IsMoving();
+
     vector <Pin*> GetPins();
 
 private:
