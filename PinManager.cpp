@@ -33,11 +33,11 @@ void PinManager::Initialize()
 		{
 			pin->SetPosition(XMFLOAT3(-0.5f, 0.0f, 0.5f));
 		}
-		/*if (i == 3)
+		if (i == 3)
 		{
 			pin->SetPosition(XMFLOAT3(-1.0f, 0.0f, 1.0f));
-		}*/
-		/*if (i == 4)
+		}
+		if (i == 4)
 		{
 			pin->SetPosition(XMFLOAT3(0.0f, 0.0f, 1.0f));
 		}
@@ -60,7 +60,7 @@ void PinManager::Initialize()
 		if (i == 9)
 		{
 			pin->SetPosition(XMFLOAT3(1.5f, 0.0f, 1.5f));
-		}*/
+		}
 		
 		
 

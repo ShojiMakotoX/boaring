@@ -4,18 +4,19 @@
 #include <DirectXMath.h>
 
 Pin::Pin(GameObject* parent)
-	:GameObject(parent,"Pin"),
+	:GameObject(parent, "Pin"),
 	hModel_(-1),
 	pinHitState_(-1),
 	strength_(0.25f),
-	velocity_{0.0f,0.0f,0.0f},
+	velocity_{ 0.0f,0.0f,0.0f },
 	decel(0.95f),
 	rotstrength_(10.0f),
 	rotMaxX(90.0f),
 	rotMaxZ(45.0f),
 	rotMinZ(-45.0f),
 	sideHitThreshold_(0.3f),
-	STOP_VELOCITY_THRESHOLD(0.001f)
+	STOP_VELOCITY_THRESHOLD(0.001f),
+	acceleration_{ 0.0f,0.0f,0.0f }
 {
 }
 
@@ -89,6 +90,7 @@ void Pin::KnockBack(GameObject* pTarget)
 	direction = XMVectorScale(direction,strength_);
 
 	XMStoreFloat3(&velocity_,direction);
+	acceleration_.x = force_.x / mess;
 
 	if (dx <= -sideHitThreshold_)
 	{

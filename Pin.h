@@ -49,6 +49,8 @@ private:
     float rotMaxZ;//Z軸回転の最大(プラス）
     float rotMinZ;//Z軸回転の最大（マイナス）
     const float STOP_VELOCITY_THRESHOLD;//停止と判定する速度の閾値
+    XMFLOAT3 acceleration_;//ピンの加速度について
+    XMFLOAT3 force_;//ピンの力
 
 
 };

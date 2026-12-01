@@ -27,9 +27,9 @@ void Ball::Initialize()
 	hModel_ = Model::Load("Ball.fbx");
 	transform_.position_ = { 0.0f,1.5f,-7.0f };
 	ballState_ = IDLE;
-	speed_ = 0.1f;
-	accel_ = 0.01f;
-	maxSpeed_ = 5.0f;
+	speed_ = 0.005f;
+	accel_ = 0.005f;
+	maxSpeed_ = 0.5f;
 	
 	SphereCollider* collision = new SphereCollider(XMFLOAT3(0, 0.0f, 0), 0.5f);
 	AddCollider(collision);
@@ -57,7 +57,7 @@ void Ball::Update()
 		}
 		break;
 	case THROW:
-		accel_;//投げる強さを管理したい
+		accel_+= 0.005f;//投げる強さを管理したい
 		if (accel_ > maxSpeed_)
 		{
 			accel_ = maxSpeed_;
@@ -96,7 +96,7 @@ void Ball::Update()
 		{
 			transform_.position_ = { 0.0f,1.5f,-7.0f };
 			ballState_ = IDLE;
-			accel_ = 0.0f;
+			accel_ = 0.05f;
 		}
 		break;
 		
