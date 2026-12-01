@@ -27,7 +27,9 @@ void Ball::Initialize()
 	hModel_ = Model::Load("Ball.fbx");
 	transform_.position_ = { 0.0f,1.5f,-7.0f };
 	ballState_ = IDLE;
-	speed_ = 0.3f;
+	speed_ = 0.1f;
+	accel_ = 0.01f;
+	maxSpeed_ = 5.0f;
 	
 	SphereCollider* collision = new SphereCollider(XMFLOAT3(0, 0.0f, 0), 0.5f);
 	AddCollider(collision);
@@ -49,13 +51,25 @@ void Ball::Update()
 		//スペースキーを押したらボールが転がるように（仮）
 		if (Input::IsKeyDown(DIK_SPACE))
 		{
-			ballState_ = PITCH;
+			//ボールを投げる強さを増やす
+			ballState_ = THROW;
 			/*transform_.position_.z += 1.0f;*/
+		}
+		break;
+	case THROW:
+		accel_;//投げる強さを管理したい
+		if (accel_ > maxSpeed_)
+		{
+			accel_ = maxSpeed_;
+		}
+		if (Input::IsKeyUp(DIK_SPACE))
+		{
+			ballState_ = PITCH;
 		}
 		break;
 	case PITCH:
 	{
-		transform_.position_.z += speed_;
+		transform_.position_.z += speed_+accel_;
 
 		if (transform_.position_.z >= ballMax_)
 		{
@@ -82,6 +96,7 @@ void Ball::Update()
 		{
 			transform_.position_ = { 0.0f,1.5f,-7.0f };
 			ballState_ = IDLE;
+			accel_ = 0.0f;
 		}
 		break;
 		

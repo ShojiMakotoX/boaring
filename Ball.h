@@ -5,7 +5,8 @@ enum BALL
 {
     IDLE,//待機状態
     PITCH,//ローリング状態
-    THROW_END,//ボールの投球完了（1回目）
+    THROW,//ボールの球を投げる直前のこと
+    THROW_END,//ボールの投球完了
     BALL_MAX
 };
 
