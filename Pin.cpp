@@ -16,7 +16,9 @@ Pin::Pin(GameObject* parent)
 	rotMinZ(-45.0f),
 	sideHitThreshold_(0.3f),
 	STOP_VELOCITY_THRESHOLD(0.001f),
-	acceleration_{ 0.0f,0.0f,0.0f }
+	acceleration_{ 0.0f,0.0f,0.0f },
+	force_{0.0f,0.0f,0.0f},
+	mass_{1.0f}
 {
 }
 
@@ -88,9 +90,11 @@ void Pin::KnockBack(GameObject* pTarget)
 	direction = XMVector3Normalize(direction);
 	//強さをかける
 	direction = XMVectorScale(direction,strength_);
-
-	XMStoreFloat3(&velocity_,direction);
-	acceleration_.x = force_.x / mess;
+	
+	XMStoreFloat3(&force_,direction);
+	acceleration_.x = force_.x / mass_;
+	acceleration_.y = force_.y / mass_;
+	acceleration_.z = force_.z / mass_;
 
 	if (dx <= -sideHitThreshold_)
 	{

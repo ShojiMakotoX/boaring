@@ -51,6 +51,7 @@ private:
     const float STOP_VELOCITY_THRESHOLD;//停止と判定する速度の閾値
     XMFLOAT3 acceleration_;//ピンの加速度について
     XMFLOAT3 force_;//ピンの力
+    float mass_;
 
 
 };
