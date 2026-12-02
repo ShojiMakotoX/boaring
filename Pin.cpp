@@ -7,10 +7,10 @@ Pin::Pin(GameObject* parent)
 	:GameObject(parent, "Pin"),
 	hModel_(-1),
 	pinHitState_(-1),
-	strength_(0.25f),
+	strength_(0.05f),
 	velocity_{ 0.0f,0.0f,0.0f },
 	decel(0.95f),
-	rotstrength_(10.0f),
+	rotstrength_(1.0f),
 	rotMaxX(90.0f),
 	rotMaxZ(45.0f),
 	rotMinZ(-45.0f),
@@ -96,6 +96,10 @@ void Pin::KnockBack(GameObject* pTarget)
 	acceleration_.y = force_.y / mass_;
 	acceleration_.z = force_.z / mass_;
 
+	velocity_.x += acceleration_.x;
+	velocity_.y += acceleration_.y;
+	velocity_.z += acceleration_.z;
+
 	if (dx <= -sideHitThreshold_)
 	{
 		pinHitState_ = HitRight;
@@ -108,10 +112,13 @@ void Pin::KnockBack(GameObject* pTarget)
 	{
 		pinHitState_ = HitFront;
 	}
+
+
 }
 
 void Pin::HitBall()
 {
+
 	//物理演算の距離についての情報
 	transform_.position_.x += velocity_.x;
 	transform_.position_.y += velocity_.y;
