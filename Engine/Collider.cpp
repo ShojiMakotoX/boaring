@@ -91,7 +91,10 @@ void Collider::Draw(XMFLOAT3 position,XMFLOAT3 rotate)
 	Transform transform;
 
 	//回転行列を作成
-	XMMATRIX rotMatrix = XMMatrixRotationRollPitchYaw(rotate.x,rotate.y,rotate.z);
+	XMMATRIX rotMatrix = XMMatrixRotationRollPitchYaw(
+						 XMConvertToRadians(rotate.x),
+						 XMConvertToRadians(rotate.y),
+						 XMConvertToRadians(rotate.z));
 	//Colliderの中心位置をベクトルに
 	XMVECTOR center = XMVectorSet(center_.x, center_.y, center_.z, 1.0f);
 	//中心座標回転

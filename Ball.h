@@ -29,13 +29,17 @@ public:
     XMFLOAT3 GetRotate() { return rotate_; }
     XMFLOAT3 GetScale() { return scale_; }
 
+    float GetThrowPower() { return throwPower_; };
+
 private:
     int hModel_;
     int ballState_;//ボールの状態管理
     float speed_;//ボールのスピード
-    float accel_;//ボールの加速率
-    float maxSpeed_;//最大速度
+    float throwPower_;//ボールの投げる力
+    float ballThrowMax_;//ボールの投げる力の上限
+    float throwPowerAdd_;//ボールのスピード増加量
+    float ballDistance_;//ボールを投げる最大距離
     int ballThrow_;//ボールを何回投げられるか
-    float ballMax_;
+    
 
 };

@@ -1,6 +1,7 @@
 #pragma once
 #include "Engine\\GameObject.h"
 
+
 //ピンがヒットしたときに応じて変える
 enum PinHit
 {
@@ -20,14 +21,11 @@ public:
     void Update()override;
     void Draw()override;
     void Release()override;
-    
-    
-
     void OnCollision(GameObject* pTarget)override; //ピンとボールの当たり判定
-    void KnockBack(GameObject* pTarget);//ピンの吹き飛ばし処理
+    void KnockBack(GameObject* pTarget,float power);//ピンの吹き飛ばし処理
     void HitBall();
-
     bool IsMoving();
+    
 
     XMFLOAT3 position_;
     XMFLOAT3 rotate_;

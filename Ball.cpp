@@ -11,10 +11,11 @@ Ball::Ball(GameObject* parent)
 	scale_{ 1.0f,1.0f,1.0f },
 	ballState_(-1),
 	speed_(0.0f),
-	accel_(0.0f),
-	maxSpeed_(0.0f),
-	ballThrow_(2),
-	ballMax_(20.0f)
+	throwPower_(0.0f),
+	ballThrow_(0),
+	ballThrowMax_(0.0f),
+	throwPowerAdd_(0.0f),
+	ballDistance_(0.0f)
 {
 }
 
@@ -27,9 +28,13 @@ void Ball::Initialize()
 	hModel_ = Model::Load("Ball.fbx");
 	transform_.position_ = { 0.0f,1.5f,-7.0f };
 	ballState_ = IDLE;
-	speed_ = 0.005f;
-	accel_ = 0.005f;
-	maxSpeed_ = 0.5f;
+	speed_ = 0.0f;
+	throwPower_ = 0.0f;
+	ballThrow_ = 2;
+	ballThrowMax_ = 3.0f;
+	throwPowerAdd_ = 0.005f;
+	ballDistance_ = 20.0f;
+	
 	
 	SphereCollider* collision = new SphereCollider(XMFLOAT3(0, 0.0f, 0), 0.5f);
 	AddCollider(collision);
@@ -57,21 +62,23 @@ void Ball::Update()
 		}
 		break;
 	case THROW:
-		accel_+= 0.005f;//投げる強さを管理したい
-		if (accel_ > maxSpeed_)
+		throwPower_+= throwPowerAdd_;//投げる強さを管理したい
+		if (throwPower_ > ballThrowMax_)
 		{
-			accel_ = maxSpeed_;
+			throwPower_ = ballThrowMax_;
 		}
 		if (Input::IsKeyUp(DIK_SPACE))
 		{
+			speed_ = throwPower_;
 			ballState_ = PITCH;
 		}
 		break;
 	case PITCH:
 	{
-		transform_.position_.z += speed_+accel_;
+		transform_.position_.z += speed_;
+		float move = transform_.position_.z - (-7.0f);
 
-		if (transform_.position_.z >= ballMax_)
+		if (move >= ballDistance_)
 		{
 			ballState_ = THROW_END;
 		}
@@ -94,9 +101,11 @@ void Ball::Update()
 		}
 		else
 		{
+			//ボールを初期値に戻す
 			transform_.position_ = { 0.0f,1.5f,-7.0f };
 			ballState_ = IDLE;
-			accel_ = 0.05f;
+			throwPower_ = 0.0f;
+			speed_ = 0.0f;
 		}
 		break;
 		
