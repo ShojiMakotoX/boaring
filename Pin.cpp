@@ -64,6 +64,9 @@ void Pin::OnCollision(GameObject* pTarget)
 {
 	//オブジェクト取得
 	Ball* ball = dynamic_cast<Ball*>(pTarget);
+
+	Pin* pin = dynamic_cast<Pin*>(pTarget);
+
 	if (ball != nullptr)
 	{
 		float power = ball->GetThrowPower();
