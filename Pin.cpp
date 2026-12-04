@@ -79,6 +79,17 @@ void Pin::OnCollision(GameObject* pTarget)
 	}
 
 	
+
+	if (pin != nullptr)
+	{
+		XMFLOAT3 otherVelocity = pin->GetVelocity();
+
+		velocity_.x += otherVelocity.x;
+		velocity_.y += otherVelocity.y;
+		velocity_.z += otherVelocity.z;
+	}
+
+	
 }
 
 void Pin::KnockBack(GameObject* pTarget, float power)

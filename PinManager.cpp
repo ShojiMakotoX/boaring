@@ -35,7 +35,7 @@ void PinManager::Initialize()
 		}
 		if (i == 3)
 		{
-			pin->SetPosition(XMFLOAT3(-1.5f, 0.0f, 1.0f));
+			pin->SetPosition(XMFLOAT3(-1.0f, 0.0f, 1.0f));
 		}
 		if (i == 4)
 		{
@@ -43,7 +43,7 @@ void PinManager::Initialize()
 		}
 		if (i == 5)
 		{
-			pin->SetPosition(XMFLOAT3(1.5f, 0.0f, 1.0f));
+			pin->SetPosition(XMFLOAT3(1.0f, 0.0f, 1.0f));
 		}
 		/*if (i == 6)
 		{
@@ -73,9 +73,10 @@ void PinManager::Update()
 {
 	for (int i = 0;i < PIN_COUNT;i++)
 	{
+		pins_[i]->UpdateSub();
 		for (int j = i + 1;j < PIN_COUNT;j++)
 		{
-			pins_[i]->UpdateSub();
+			
 			pins_[i]->Collision(pins_[j]);
 			pins_[j]->Collision(pins_[i]);
 		}

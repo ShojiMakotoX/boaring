@@ -31,6 +31,7 @@ public:
     XMFLOAT3 rotate_;
     XMFLOAT3 scale_;
 
+    XMFLOAT3 GetVelocity() { return velocity_; }
 
     
 
