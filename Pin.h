@@ -50,6 +50,7 @@ private:
     XMFLOAT3 acceleration_;//ピンの加速度について
     XMFLOAT3 force_;//ピンの力
     float mass_;
+    const float MIN_ROTATION_SPEED;
 
 
 };

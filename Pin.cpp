@@ -7,18 +7,19 @@ Pin::Pin(GameObject* parent)
 	:GameObject(parent, "Pin"),
 	hModel_(-1),
 	pinHitState_(-1),
-	strength_(0.05f),
+	strength_(0.25f),
 	velocity_{ 0.0f,0.0f,0.0f },
 	decel(0.9f),
 	rotstrength_(1.0f),
-	rotMaxX(90.0f),
-	rotMaxZ(45.0f),
-	rotMinZ(-45.0f),
+	rotMaxX(75.0f),
+	rotMaxZ(60.0f),
+	rotMinZ(-60.0f),
 	sideHitThreshold_(0.3f),
 	STOP_VELOCITY_THRESHOLD(0.001f),
 	acceleration_{ 0.0f,0.0f,0.0f },
 	force_{0.0f,0.0f,0.0f},
-	mass_{1.0f}
+	mass_{1.0f},
+	MIN_ROTATION_SPEED{1.0f}
 {
 }
 
@@ -107,7 +108,11 @@ void Pin::KnockBack(GameObject* pTarget, float power)
 	velocity_.y += acceleration_.y;
 	velocity_.z += acceleration_.z;
 
-	rotstrength_ = power;
+	if (rotstrength_ < MIN_ROTATION_SPEED)
+	{
+		rotstrength_ = MIN_ROTATION_SPEED;
+	}
+	
 
 	if (dx <= -sideHitThreshold_)
 	{
