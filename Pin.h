@@ -52,6 +52,7 @@ private:
     XMFLOAT3 force_;//ピンの力
     float mass_;
     const float MIN_ROTATION_SPEED;
+    bool pinHit_;//ピンとピンが衝突済みかどうか
 
 
 };

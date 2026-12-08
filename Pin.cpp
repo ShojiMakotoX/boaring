@@ -36,6 +36,7 @@ void Pin::Initialize()
 	BoxCollider* collision = new BoxCollider(XMFLOAT3(0.0f,0.75f,0.0f),XMFLOAT3(1.0f,1.5f,1.0f));
 	AddCollider(collision);
 	isHit_ = false;
+	pinHit_ = false;
 	
 }
 
