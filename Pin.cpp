@@ -74,7 +74,7 @@ void Pin::OnCollision(GameObject* pTarget)
 
 		if (ball != nullptr && isHit_ == false)
 		{
-			this->KnockBack(ball,power);
+			this->BallKnockBack(ball,power);
 			isHit_ = true;
 		}
 	}
@@ -93,7 +93,7 @@ void Pin::OnCollision(GameObject* pTarget)
 	
 }
 
-void Pin::KnockBack(GameObject* pTarget, float power)
+void Pin::BallKnockBack(GameObject* pTarget, XMFLOAT3 power)
 {
 	//ボールの位置
 	XMFLOAT3 ballPos = pTarget->GetPosition();
@@ -111,9 +111,34 @@ void Pin::KnockBack(GameObject* pTarget, float power)
 	//正規化する
 	direction = XMVector3Normalize(direction);
 	//強さをかける
-	direction = XMVectorScale(direction,power);
+	direction = XMVectorScale(direction,strength_);
+
+	XMFLOAT3 impactVelocity;
+	XMStoreFloat3(&power, direction);
+
+	CommonKnockBack(direction, impactVelocity);
+
+
+
 	
-	XMStoreFloat3(&force_,direction);
+}
+
+void Pin::PinKnockBack(GameObject* pTarget, XMFLOAT3 power)
+{
+	//ピンの位置
+	XMFLOAT3 pinPos = this->GetPosition();
+}
+
+void Pin::CommonKnockBack(GameObject* pTarget, XMFLOAT3 impactVelocity)
+{
+	//ベクトル作成
+	XMVECTOR direction = XMVectorSet(dx, dy, dz, 0.0f);
+	//正規化する
+	direction = XMVector3Normalize(direction);
+	//強さをかける
+	direction = XMVectorScale(direction, impactVelocity);
+
+	XMStoreFloat3(&force_, direction);
 	acceleration_.x = force_.x / mass_;
 	acceleration_.y = force_.y / mass_;
 	acceleration_.z = force_.z / mass_;
@@ -127,7 +152,7 @@ void Pin::KnockBack(GameObject* pTarget, float power)
 	{
 		rotstrength_ = MIN_ROTATION_SPEED;
 	}
-	
+
 
 	if (dx <= -sideHitThreshold_)
 	{
@@ -141,8 +166,6 @@ void Pin::KnockBack(GameObject* pTarget, float power)
 	{
 		pinHitState_ = HitFront;
 	}
-
-
 }
 
 void Pin::HitBall()

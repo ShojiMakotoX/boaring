@@ -22,7 +22,9 @@ public:
     void Draw()override;
     void Release()override;
     void OnCollision(GameObject* pTarget)override; //ピンとボールの当たり判定
-    void KnockBack(GameObject* pTarget,float power);//ピンの吹き飛ばし処理
+    void BallKnockBack(GameObject* pTarget, XMFLOAT3 power);//ボールから衝撃を受ける
+    void PinKnockBack(GameObject* pTarget, XMFLOAT3 power);//別のピンから衝撃を受ける
+    void CommonKnockBack(GameObject* pTarget, XMFLOAT3 power);//共通部分のKnockBack処理
     void HitBall();
     bool IsMoving();
     
@@ -40,7 +42,7 @@ private:
     int pinHitState_;//ピンの倒れるときの状態
     XMFLOAT3 velocity_;//ピンの移動速度
     bool isHit_;//衝突済みかどうか
-    float strength_;//強さ
+    float strength_;//ボールから受ける衝撃の強さ
     float sideHitThreshold_;//左右からのヒットを判定する閾値(これによって、吹っ飛ぶ方向を管理する）
     float decel;//減速スピード
     float rotstrength_;//回転時の強さ
