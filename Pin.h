@@ -23,7 +23,7 @@ public:
     void Release()override;
     void OnCollision(GameObject* pTarget)override; //ピンとボールの当たり判定
     void BallKnockBack(GameObject* pTarget);//ボールから衝撃を受ける
-    void PinKnockBack(GameObject* pTarget, XMFLOAT3 power);//別のピンから衝撃を受ける
+    void PinKnockBack(GameObject* pTarget);//別のピンから衝撃を受ける
     void CommonKnockBack(GameObject* pTarget, XMFLOAT3 power);//共通部分のKnockBack処理
     void HitBall();
     bool IsMoving();
