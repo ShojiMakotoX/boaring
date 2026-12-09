@@ -101,6 +101,8 @@ void Pin::BallKnockBack(GameObject* pTarget)
 	//ピンの位置
 	XMFLOAT3 pinPos = this->GetPosition();
 
+	XMFLOAT3 impactVelocity;
+
 	//目的地から、現在地の座標を引いて、座標を求める
 	float dx = pinPos.x - ballPos.x;
 	float dy = pinPos.y - ballPos.y;
@@ -113,7 +115,7 @@ void Pin::BallKnockBack(GameObject* pTarget)
 	//強さをかける
 	direction = XMVectorScale(direction,strength_);
 
-	XMFLOAT3 impactVelocity;
+	
 	XMStoreFloat3(&impactVelocity, direction);
 
 	CommonKnockBack(this, impactVelocity);
@@ -129,19 +131,22 @@ void Pin::PinKnockBack(GameObject* pTarget)
 	XMFLOAT3 pinPos1 = pTarget->GetPosition();
 	XMFLOAT3 pinPos2 = this->GetPosition();
 
+	//ピンの速度ベクトル持ってくる
+	
+
 	//目的地から、現在地の座標を引いて、座標を求める
 	float dx = pinPos2.x - pinPos1.x;
 	float dy = pinPos2.y - pinPos1.y;
 	float dz = pinPos2.z - pinPos1.z;
 
+	XMFLOAT3 impactVelocity;
 	//ベクトル作成
 	XMVECTOR direction = XMVectorSet(dx, dy, dz, 0.0f);
 	//正規化する
 	direction = XMVector3Normalize(direction);
 	//強さをかける
-	direction = XMVectorScale(direction, strength_);
+	direction = XMVectorScale(direction, impactVelocity);
 
-	XMFLOAT3 impactVelocity;
 	XMStoreFloat3(&impactVelocity, direction);
 
 	CommonKnockBack(this, impactVelocity);
