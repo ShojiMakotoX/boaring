@@ -36,7 +36,7 @@ void Ball::Initialize()
 	ballDistance_ = 20.0f;
 	
 	
-	SphereCollider* collision = new SphereCollider(XMFLOAT3(0, 0.0f, 0), 0.5f);
+	SphereCollider* collision = new SphereCollider(XMFLOAT3(0, 0.0f, 0), 0.35f);
 	AddCollider(collision);
 }
 
