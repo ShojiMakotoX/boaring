@@ -8,7 +8,7 @@ Ball::Ball(GameObject* parent)
 	hModel_(-1),
 	position_{ 0.0f,0.0f,0.0f },
 	rotate_{ 0.0f,0.0f,0.0f },
-	scale_{ 1.0f,1.0f,1.0f },
+	scale_{ 0.0f,0.0f,0.0f },
 	ballState_(-1),
 	speed_(0.0f),
 	throwPower_(0.0f),
@@ -27,6 +27,7 @@ void Ball::Initialize()
 {
 	hModel_ = Model::Load("Ball.fbx");
 	transform_.position_ = { 0.0f,1.5f,-7.0f };
+	transform_.scale_ = { 1.0f,1.0f,1.0f };
 	ballState_ = IDLE;
 	speed_ = 0.0f;
 	throwPower_ = 0.0f;
