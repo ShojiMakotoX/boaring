@@ -62,7 +62,7 @@ void PinManager::Initialize()
 			pin->SetPosition(XMFLOAT3(1.8f, 0.0f, 3.0f));
 		}
 		
-		
+		pin->SaveInitialPosition();
 
 		pins_.push_back(pin);
 		
@@ -74,6 +74,11 @@ void PinManager::Update()
 	for (int i = 0;i < PIN_COUNT;i++)
 	{
 		pins_[i]->UpdateSub();
+	}
+
+	for (int i = 0;i < PIN_COUNT;i++)
+	{
+		
 		for (int j = i + 1;j < PIN_COUNT;j++)
 		{
 			
@@ -101,6 +106,14 @@ void PinManager::Release()
 		delete pins_[i];//メモリを空に
 	}
 	pins_.clear();
+}
+
+void PinManager::Reset()
+{
+	for (int i = 0;i < PIN_COUNT;i++)
+	{
+		pins_[i]->Reset();
+	}
 }
 
 bool PinManager::IsMoving()

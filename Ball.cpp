@@ -102,6 +102,8 @@ void Ball::Update()
 		}
 		else
 		{
+			pinManager->Reset();
+
 			//ボールを初期値に戻す
 			transform_.position_ = { 0.0f,1.5f,-7.0f };
 			ballState_ = IDLE;

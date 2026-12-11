@@ -27,6 +27,7 @@ public:
     void CommonKnockBack(GameObject* pTarget, XMFLOAT3 power);//共通部分のKnockBack処理
     void HitBall();
     bool IsMoving();
+    void Reset();
     
 
     XMFLOAT3 position_;
@@ -35,7 +36,7 @@ public:
 
     XMFLOAT3 GetVelocity() { return velocity_; }
 
-    
+    void SaveInitialPosition();
 
 private:
     int hModel_;
@@ -55,6 +56,7 @@ private:
     float mass_;
     const float MIN_ROTATION_SPEED;
     bool pinHit_;//ピンとピンが衝突済みかどうか
+    XMFLOAT3 initialPosition_;
 
 
 };

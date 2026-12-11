@@ -19,7 +19,8 @@ Pin::Pin(GameObject* parent)
 	acceleration_{ 0.0f,0.0f,0.0f },
 	force_{0.0f,0.0f,0.0f},
 	mass_{1.0f},
-	MIN_ROTATION_SPEED{1.0f}
+	MIN_ROTATION_SPEED{1.0f},
+	initialPosition_{0.0f,0.0f,0.0f}
 {
 }
 
@@ -309,6 +310,26 @@ bool Pin::IsMoving()
 	}
 
 	return false;
+}
+
+void Pin::Reset()
+{
+	transform_.position_ = initialPosition_;
+	transform_.rotate_ = { 0.0f,0.0f,0.0f };
+	transform_.scale_ = { 1.0f,1.0f,1.0f };
+
+	velocity_ = { 0.0f,0.0f,0.0f };
+	isHit_ = false;
+	pinHit_ = false;
+	pinHitState_ = -1;
+	force_ = { 0.0f,0.0f,0.0f };
+	acceleration_ = { 0.0f,0.0f,0.0f };
+	rotstrength_ = 1.0f;
+}
+
+void Pin::SaveInitialPosition()
+{
+	initialPosition_ = transform_.position_;
 }
 
 
