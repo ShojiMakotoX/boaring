@@ -102,13 +102,19 @@ void Ball::Update()
 		}
 		else
 		{
-			pinManager->Reset();
-
 			//ボールを初期値に戻す
 			transform_.position_ = { 0.0f,1.5f,-7.0f };
 			ballState_ = IDLE;
 			throwPower_ = 0.0f;
 			speed_ = 0.0f;
+
+			ballThrow_--;
+			if (ballThrow_ == 0)
+			{
+			
+				pinManager->Reset();
+				ballThrow_ = 2;
+			}
 		}
 		break;
 		
