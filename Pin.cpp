@@ -90,7 +90,7 @@ void Pin::OnCollision(GameObject* pTarget)
 
 void Pin::BallKnockBack(GameObject* pTarget)
 {
-	
+	Ball* ball = dynamic_cast<Ball*>(pTarget);
 
 	//ボールの位置
 	XMFLOAT3 ballPos = pTarget->GetPosition();
@@ -109,8 +109,14 @@ void Pin::BallKnockBack(GameObject* pTarget)
 	XMVECTOR direction = XMVectorSet(dx, dy, dz, 0.0f);
 	//正規化する
 	direction = XMVector3Normalize(direction);
+
+	//ボールを投げる力によって、ピンの挙動変化
+	float power = ball->GetSpeed();
+	float impact = (power *strength_);
+
+
 	//強さをかける
-	direction = XMVectorScale(direction,strength_);
+	direction = XMVectorScale(direction,impact);
 
 	
 	XMStoreFloat3(&impactVelocity, direction);

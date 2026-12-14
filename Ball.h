@@ -29,6 +29,8 @@ public:
     XMFLOAT3 GetRotate() { return rotate_; }
     XMFLOAT3 GetScale() { return scale_; }
 
+    float GetSpeed() { return speed_; }
+
     float GetThrowPower() { return throwPower_; };
 
 private:
