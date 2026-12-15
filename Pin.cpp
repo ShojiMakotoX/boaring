@@ -20,7 +20,11 @@ Pin::Pin(GameObject* parent)
 	force_{0.0f,0.0f,0.0f},
 	mass_{1.0f},
 	MIN_ROTATION_SPEED{1.0f},
-	initialPosition_{0.0f,0.0f,0.0f}
+	initialPosition_{0.0f,0.0f,0.0f},
+	isVisible_(true),
+	isHit_(true),
+	pinHit_(true)
+	
 {
 }
 
@@ -34,10 +38,11 @@ void Pin::Initialize()
 	transform_.position_ = { 0.0f,0.0f,0.0f };
 	transform_.rotate_ = { 0.0f,0.0f,0.0f };
 	transform_.scale_ = { 1.0f,1.0f,1.0f };
-	BoxCollider* collision = new BoxCollider(XMFLOAT3(0.0f,0.6f,0.0f),XMFLOAT3(0.5f,1.2f,0.5f));
+	BoxCollider* collision = new BoxCollider(XMFLOAT3(0.0f,0.6f,0.0f),XMFLOAT3(0.6f,1.2f,0.6f));
 	AddCollider(collision);
 	isHit_ = false;
 	pinHit_ = false;
+	isVisible_ = true;
 	
 }
 
@@ -53,6 +58,10 @@ void Pin::Update()
 
 void Pin::Draw()
 {
+	if (!isVisible_)
+	{
+		return;
+	}
 	
 	Model::SetTransform(hModel_, transform_);
 	Model::Draw(hModel_);
@@ -64,6 +73,11 @@ void Pin::Release()
 
 void Pin::OnCollision(GameObject* pTarget)
 {
+	if (!isVisible_)
+	{
+		return;
+	}
+
 	//オブジェクト取得
 	Ball* ball = dynamic_cast<Ball*>(pTarget);
 
@@ -318,6 +332,15 @@ bool Pin::IsMoving()
 	return false;
 }
 
+bool Pin::IsDown()
+{
+	if (transform_.rotate_.x >= rotMaxX)
+	{
+		return true;
+	}
+	return false;
+}
+
 void Pin::Reset()
 {
 	transform_.position_ = initialPosition_;
@@ -331,6 +354,12 @@ void Pin::Reset()
 	force_ = { 0.0f,0.0f,0.0f };
 	acceleration_ = { 0.0f,0.0f,0.0f };
 	rotstrength_ = 1.0f;
+	isVisible_ = true;
+}
+
+void Pin::Hide()
+{
+	isVisible_ = false;
 }
 
 void Pin::SaveInitialPosition()

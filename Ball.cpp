@@ -32,8 +32,8 @@ void Ball::Initialize()
 	speed_ = 0.0f;
 	throwPower_ = 0.0f;
 	ballThrow_ = 2;
-	ballThrowMax_ = 3.0f;
-	throwPowerAdd_ = 0.005f;
+	ballThrowMax_ = 1.0f;
+	throwPowerAdd_ = 0.0085f;
 	ballDistance_ = 20.0f;
 	
 	

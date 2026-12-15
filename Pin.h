@@ -25,9 +25,13 @@ public:
     void BallKnockBack(GameObject* pTarget);//ボールから衝撃を受ける
     bool PinKnockBack(GameObject* pTarget);//別のピンから衝撃を受ける
     void CommonKnockBack(GameObject* pTarget, XMFLOAT3 power);//共通部分のKnockBack処理
-    void HitBall();
-    bool IsMoving();
-    void Reset();
+    void HitBall();//衝撃を受けたピンを移動・回転させる
+    bool IsMoving();//ピンが移動中かどうかの判定
+    bool IsDown();//ピンが倒れた状態かどうかの判定
+    void Reset();//ピンの位置などを初期状態へ
+
+    bool IsVisible() { return isVisible_; }
+    void Hide();
     
 
     XMFLOAT3 position_;
@@ -57,6 +61,7 @@ private:
     const float MIN_ROTATION_SPEED;
     bool pinHit_;//ピンとピンが衝突済みかどうか
     XMFLOAT3 initialPosition_;
+    bool isVisible_;//ピンの表示・非表示管理
 
 
 };

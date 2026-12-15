@@ -81,12 +81,22 @@ void PinManager::Update()
 		
 		for (int j = i + 1;j < PIN_COUNT;j++)
 		{
+			if (pins_[i]->IsVisible() && pins_[j]->IsVisible())
+			{
+				pins_[i]->Collision(pins_[j]);
+				pins_[j]->Collision(pins_[i]);
+			}
 			
-			pins_[i]->Collision(pins_[j]);
-			pins_[j]->Collision(pins_[i]);
 		}
-		
-		
+	}
+
+	for (int i = 0;i < PIN_COUNT;i++)
+	{
+		if (pins_[i]->IsDown())
+		{
+			//倒れたピンに関しての処理
+			pins_[i]->Hide();
+		}
 	}
 }
 

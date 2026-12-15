@@ -31,6 +31,7 @@ protected:
 	XMFLOAT3		center_;		//中心位置（ゲームオブジェクトの原点から見た位置）
 	XMFLOAT3		size_;			//判定サイズ（幅、高さ、奥行き）
 	int				hDebugModel_;	//デバッグ表示用のモデルのID
+	bool            isEnabled_;     //コライダーが有効かどうか
 
 public:
 	//コンストラクタ
@@ -68,6 +69,17 @@ public:
 
 	//セッター
 	void SetGameObject(GameObject* gameObject) { pGameObject_ = gameObject; }
+
+	//コライダーの有効・無効設定
+	void SetEnabled(bool* enabled) { isEnabled_ = enabled; }
+
+	//コライダーが有効か確認する
+	bool IsEnabled()
+	{
+		return isEnabled_;
+	}
+
+
 
 };
 
