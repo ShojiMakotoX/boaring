@@ -40,6 +40,11 @@ public:
     {
         return ballThrow_;
     }
+    //ボールの状態を取得する
+    int GetBallState()
+    {
+        return ballState_;
+    }
 
 private:
     int hModel_;

@@ -34,6 +34,8 @@ void Stage::Update()
 	CheckHitStage();
 	CheckHitBall();
 
+	Ball* ball = dynamic_cast<Ball*>(FindObject("ball"));
+
 	UpdateScore();
 	
 }
@@ -112,6 +114,11 @@ void Stage::UpdateScore()
 	//スコアの集計呼び出し
 	score->ScoreCount(pinManager);
 	isScoreUpdated_ = true;
+}
+
+void Stage::ResetScoreUpdateFlag()
+{
+	isScoreUpdated_ = false;
 }
 
 

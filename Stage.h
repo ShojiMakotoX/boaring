@@ -15,6 +15,7 @@ public:
     void CheckHitBall();
 
     void UpdateScore();
+    void ResetScoreUpdateFlag();//集計済みフラグを戻す
 
     XMFLOAT3 position_;
     XMFLOAT3 rotate_;
