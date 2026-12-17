@@ -19,6 +19,7 @@ private:
     int Frame_;//何フレーム投げるか（ボウリングだと10だけど…）
     int pins;//GetPins（）の戻り値を受け取る変数用意
     int isHit_;
+    int ballRemain;//残り投げられる投球回数の取得
 
 };
 

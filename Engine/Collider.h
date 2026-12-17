@@ -71,7 +71,7 @@ public:
 	void SetGameObject(GameObject* gameObject) { pGameObject_ = gameObject; }
 
 	//コライダーの有効・無効設定
-	void SetEnabled(bool* enabled) { isEnabled_ = enabled; }
+	void SetEnabled(bool enabled) { isEnabled_ = enabled; }
 
 	//コライダーが有効か確認する
 	bool IsEnabled()

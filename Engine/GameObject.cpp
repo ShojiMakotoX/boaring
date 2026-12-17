@@ -245,11 +245,15 @@ void GameObject::Collision(GameObject * pTarget)
 	{
  		for (auto j = pTarget->colliderList_.begin(); j != pTarget->colliderList_.end(); j++)
 		{
-			if ((*i)->IsHit(*j))
+			if ((*i)->IsEnabled() == true && (*j)->IsEnabled() == true)
 			{
-				//“–‚½‚Á‚½
-				this->OnCollision(pTarget);
+				if ((*i)->IsHit(*j))
+				{
+					//“–‚½‚Á‚½
+					this->OnCollision(pTarget);
+				}
 			}
+			
 		}
 	}
 
@@ -272,6 +276,7 @@ void GameObject::CollisionDraw()
 
 	for (auto i = this->colliderList_.begin(); i != this->colliderList_.end(); i++)
 	{
+		if((*i)->IsEnabled())
 		(*i)->Draw(GetWorldPosition(),transform_.rotate_);
 	}
 

@@ -355,11 +355,14 @@ void Pin::Reset()
 	acceleration_ = { 0.0f,0.0f,0.0f };
 	rotstrength_ = 1.0f;
 	isVisible_ = true;
+
+	colliderList_.front()->SetEnabled(true);
 }
 
 void Pin::Hide()
 {
 	isVisible_ = false;
+	colliderList_.front()->SetEnabled(false);
 }
 
 void Pin::SaveInitialPosition()

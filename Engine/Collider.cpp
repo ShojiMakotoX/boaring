@@ -7,7 +7,7 @@
 //コンストラクタ
 Collider::Collider():
 	pGameObject_(nullptr),
-	isEnabled_(false)
+	isEnabled_(true)
 {
 }
 

@@ -29,9 +29,17 @@ public:
     XMFLOAT3 GetRotate() { return rotate_; }
     XMFLOAT3 GetScale() { return scale_; }
 
+    //ボールの進むスピードの取得
     float GetSpeed() { return speed_; }
 
+    //ボールを投げる強さ
     float GetThrowPower() { return throwPower_; };
+
+    //投球回数の取得
+    int GetBallThrow()
+    {
+        return ballThrow_;
+    }
 
 private:
     int hModel_;
