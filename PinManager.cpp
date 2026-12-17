@@ -138,6 +138,7 @@ void PinManager::Reset()
 
 bool PinManager::IsMoving()
 {
+	//ピンが動いている間はTrue,全てが止まったらfalseを返す
 	for (int i = 0;i < PIN_COUNT;i++)
 	{
 		if (pins_[i]->IsMoving())

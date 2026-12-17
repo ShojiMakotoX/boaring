@@ -7,6 +7,7 @@ enum BALL
     PITCH,//ローリング状態
     THROW,//ボールの球を投げる直前のこと
     THROW_END,//ボールの投球完了
+    WAIT_SCORE,//スコアの集計を待つ
     BALL_MAX
 };
 

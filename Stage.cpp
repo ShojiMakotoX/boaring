@@ -12,7 +12,8 @@ Stage::Stage(GameObject* parent)
 	position_{ 0.0f,0.0f,0.0f },
 	rotate_{ 0.0f,0.0f,0.0f },
 	scale_{ 1.0f,1.0f,1.0f },
-	isScoreUpdated_(false)
+	isScoreUpdated_(false),
+	previousBallState_(-1)
 {
 }
 
@@ -34,10 +35,36 @@ void Stage::Update()
 	CheckHitStage();
 	CheckHitBall();
 
-	Ball* ball = dynamic_cast<Ball*>(FindObject("ball"));
+	Ball* ball = dynamic_cast<Ball*>(FindObject("Ball"));
 
-	UpdateScore();
-	
+	if (ball == nullptr)
+	{
+		return;
+	}
+
+	//ボールの状態管理
+	int ballState = ball->GetBallState();
+
+	if (ballState == PITCH)
+	{
+		if (previousBallState_ == THROW && ballState == PITCH)
+		{
+			ResetScoreUpdateFlag();
+		}
+	}
+
+	previousBallState_ = ballState;
+
+	//投げ終わった後にスコアの加算を
+	if (ballState == THROW_END)
+	{
+		PinManager* pinManager = dynamic_cast<PinManager*>(FindObject("PinManager"));
+		if (!pinManager->IsMoving())
+		{
+			UpdateScore();
+		}
+
+	}
 }
 
 void Stage::Draw()
@@ -97,6 +124,12 @@ void Stage::CheckHitBall()
 
 void Stage::UpdateScore()
 {
+	//ピンの二重集計を防ぐ
+	if (isScoreUpdated_)
+	{
+		return;
+	}
+
 	//Score取得
 	Score* score = dynamic_cast<Score*>(FindObject("Score"));
 	if (score == nullptr)
@@ -119,6 +152,11 @@ void Stage::UpdateScore()
 void Stage::ResetScoreUpdateFlag()
 {
 	isScoreUpdated_ = false;
+}
+
+bool Stage::CompletedScore()
+{
+	return isScoreUpdated_;
 }
 
 

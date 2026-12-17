@@ -2,6 +2,7 @@
 #include "Engine\\Model.h"
 #include "Engine\\Input.h"
 #include "PinManager.h"
+#include "Stage.h"
 
 /// <summary>
 /// ボウリングの投げるボールについての処理
@@ -107,22 +108,38 @@ void Ball::Update()
 		}
 		else
 		{
+			ballState_ = WAIT_SCORE;
+		}
+		break;
+	case WAIT_SCORE:
+
+		Stage* stage = dynamic_cast<Stage*>(FindObject("Stage"));
+
+		if (stage == nullptr)
+		{
+			return;
+		}
+
+		//スコア集計が完了しているかの確認
+		if (stage->CompletedScore())
+		{
 			//ボールを初期値に戻す
 			transform_.position_ = { 0.0f,1.5f,-7.0f };
-			ballState_ = IDLE;
 			throwPower_ = 0.0f;
 			speed_ = 0.0f;
 
 			ballThrow_--;
 			if (ballThrow_ == 0)
 			{
-			
+
 				pinManager->Reset();
 				ballThrow_ = 2;
 			}
 		}
+
+		ballState_ = IDLE;
 		break;
-		
+
 	}
 
 	}
