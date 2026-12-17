@@ -14,12 +14,15 @@ public:
     void CheckHitStage();
     void CheckHitBall();
 
+    void UpdateScore();
+
     XMFLOAT3 position_;
     XMFLOAT3 rotate_;
     XMFLOAT3 scale_;
 
 private:
     int hModel_;
+    bool isScoreUpdated_;//スコアを集計済みかどうかを確かめる
 
 };
 

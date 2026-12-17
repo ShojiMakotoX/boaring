@@ -5,12 +5,14 @@
 #include <string>
 #include "Engine\\SphereCollider.h"
 #include "PinManager.h"
+#include "Score.h"
 
 Stage::Stage(GameObject* parent)
 	:GameObject(parent,"Stage"),hModel_(-1),
 	position_{ 0.0f,0.0f,0.0f },
 	rotate_{ 0.0f,0.0f,0.0f },
-	scale_{ 1.0f,1.0f,1.0f }
+	scale_{ 1.0f,1.0f,1.0f },
+	isScoreUpdated_(false)
 {
 }
 
@@ -24,12 +26,15 @@ void Stage::Initialize()
 	//Instantiate<Pin>(this);
 	Instantiate<PinManager>(this);
 	Instantiate<Ball>(this);
+	Instantiate<Score>(this);
 }
 
 void Stage::Update()
 {
 	CheckHitStage();
 	CheckHitBall();
+
+	UpdateScore();
 	
 }
 
@@ -86,6 +91,27 @@ void Stage::CheckHitBall()
 		Pin* pin = pins[i];
 		pins[i]->Collision(ball);
 	}
+}
+
+void Stage::UpdateScore()
+{
+	//Score取得
+	Score* score = dynamic_cast<Score*>(FindObject("Score"));
+	if (score == nullptr)
+	{
+		return;
+	}
+
+	//PinManager取得
+	PinManager* pinManager = dynamic_cast<PinManager*>(FindObject("PinManager"));
+	if (pinManager == nullptr)
+	{
+		return;
+	}
+
+	//スコアの集計呼び出し
+	score->ScoreCount(pinManager);
+	isScoreUpdated_ = true;
 }
 
 

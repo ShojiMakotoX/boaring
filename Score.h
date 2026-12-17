@@ -20,6 +20,11 @@ private:
     int pins;//GetPins（）の戻り値を受け取る変数用意
     int isHit_;
     int ballRemain;//残り投げられる投球回数の取得
+    int downPinCount_;//倒れたピンの本数を記録する
+    int PinCountMax_;//ピンの最大倒れた数
+    int firstBallPins_;//1回目で倒れたピンの数
+    int secondBallPins_;//2回目で倒れたピンの数
+    int totalPins_;//フレームごとのピンの合計
 
 };
 

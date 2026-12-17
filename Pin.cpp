@@ -3,6 +3,10 @@
 #include "Ball.h"
 #include <DirectXMath.h>
 
+/// <summary>
+/// ボウリングのピンについての処理
+/// </summary>
+/// <param name="M.Shoji"></param>
 Pin::Pin(GameObject* parent)
 	:GameObject(parent, "Pin"),
 	hModel_(-1),

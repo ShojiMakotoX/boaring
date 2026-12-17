@@ -3,6 +3,11 @@
 #include "Engine\\Input.h"
 #include "PinManager.h"
 
+/// <summary>
+/// ボウリングの投げるボールについての処理
+/// </summary>
+/// <param name="M.Shoji"></param>
+
 Ball::Ball(GameObject* parent)
 	:GameObject(parent, "Ball"),
 	hModel_(-1),

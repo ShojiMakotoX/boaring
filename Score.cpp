@@ -2,17 +2,25 @@
 #include "Score.h"
 #include "PinManager.h"
 #include <cstring>
-
+#include "Ball.h"
 
 using namespace std;
 
+/// <summary>
+/// スコア処理
+/// </summary>
+/// <param name="parent"></param>
 Score::Score(GameObject* parent)
-	:GameObject(parent,"Score"),
+	:GameObject(parent, "Score"),
 	score_(0),
 	highscore_(0),
 	Frame_(5),
 	pins(-1),
-	isHit_(false)
+	isHit_(false),
+	ballRemain(2),
+	downPinCount_(0),
+	firstBallPins_(0),
+	secondBallPins_(0)
 {
 }
 
@@ -45,6 +53,39 @@ void Score::ScoreCount(GameObject* pTarget)
 		return;
 
 	vector<Pin*> pins = pinManager->GetPins();
+
+	downPinCount_ = 0;
+
+	for (int i = 0;i < pins.size();i++)
+	{
+		if (pins[i]->IsDown())
+		{
+			downPinCount_++;
+		}
+		if (downPinCount_ > PinCountMax_)
+		{
+			PinCountMax_ = downPinCount_;
+		}
+	}
+
+	//スコアの加算処理
+	if(ballRemain == 2)
+	{
+		firstBallPins_ = downPinCount_;
+		ballRemain = ballRemain - 1;
+	}
+	else if (ballRemain == 1)
+	{
+		secondBallPins_ = downPinCount_ - firstBallPins_;
+		ballRemain = ballRemain - 1;
+		totalPins_ = firstBallPins_ + secondBallPins_;
+	}
+	else if (ballRemain == 0)
+	{
+		
+		ballRemain = 2;
+	}
+
 	
 	
 	

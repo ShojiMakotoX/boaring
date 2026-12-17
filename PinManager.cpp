@@ -1,5 +1,6 @@
 #include "PinManager.h"
 #include "Pin.h"
+#include "Score.h"
 
 PinManager::PinManager(GameObject* parent)
 	:GameObject(parent,"PinManager"),
@@ -71,6 +72,7 @@ void PinManager::Initialize()
 
 void PinManager::Update()
 {
+
 	for (int i = 0;i < PIN_COUNT;i++)
 	{
 		pins_[i]->UpdateSub();
@@ -97,6 +99,14 @@ void PinManager::Update()
 			//倒れたピンに関しての処理
 			pins_[i]->Hide();
 		}
+	}
+
+	//Score取得
+	Score* score = dynamic_cast<Score*>(FindObject("Score"));
+
+	if (score == nullptr)
+	{
+		return;
 	}
 }
 
