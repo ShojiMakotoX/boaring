@@ -1,10 +1,9 @@
 #include <iostream>
-#include <DxLib.h>
 #include "Score.h"
 #include "PinManager.h"
 #include <cstring>
 #include "Ball.h"
-
+#include "Engine\\Image.h"
 using namespace std;
 
 /// <summary>
@@ -23,7 +22,8 @@ Score::Score(GameObject* parent)
 	firstBallPins_(0),
 	secondBallPins_(0),
 	PinCountMax_(0),
-	totalPins_(0)
+	totalPins_(0),
+	numberImage_(-1)
 {
 }
 
@@ -33,6 +33,16 @@ Score::~Score()
 
 void Score::Initialize()
 {
+	numberImage_ = Image::Load("char.png");
+	numberTransform_.position_ = { 0.0f,0.0f,0.0f };
+	numberTransform_.scale_ = { 1.0f,1.0f,1.0f };
+
+	if (numberImage_ == -1)
+	{
+		return;
+	}
+
+	Image::SetTransform(numberImage_, numberTransform_);
 }
 
 void Score::Update()
@@ -41,7 +51,13 @@ void Score::Update()
 
 void Score::Draw()
 {
-	DrawFormatString(20, 20, GetColor(255, 255, 255), "1球目: %d", firstBallPins_);
+	if (numberImage_ != -1)
+	{
+		Image::Draw(numberImage_);
+	}
+
+	//DrawFormatString(20, 20, GetColor(255, 255, 255), "1球目: %d", firstBallPins_);
+	//DrawFormatString(20, 20, GetColor(255, 255, 255), "SCORE TEST");
 	
 	
 }

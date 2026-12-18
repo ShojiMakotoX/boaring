@@ -1,5 +1,6 @@
 #pragma once
 #include "Engine\\GameObject.h"
+
 class Score :
     public GameObject
 {
@@ -25,6 +26,9 @@ private:
     int firstBallPins_;//1回目で倒れたピンの数
     int secondBallPins_;//2回目で倒れたピンの数
     int totalPins_;//フレームごとのピンの合計
+    int numberImage_;//数字画像のハンドル
+
+    Transform numberTransform_;//表示位置を管理する
 
 };
 

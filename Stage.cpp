@@ -77,6 +77,7 @@ void Stage::Draw()
 {
 	Model::SetTransform(hModel_, transform_);
 	Model::Draw(hModel_);
+
 }
 
 void Stage::Release()
