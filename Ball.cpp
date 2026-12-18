@@ -52,6 +52,7 @@ void Ball::Update()
 	switch (ballState_)
 	{
 	case IDLE:
+	{
 		if (Input::IsKey(DIK_RIGHT))
 		{
 			transform_.position_.x += 0.05f;
@@ -68,8 +69,10 @@ void Ball::Update()
 			/*transform_.position_.z += 1.0f;*/
 		}
 		break;
+	}
 	case THROW:
-		throwPower_+= throwPowerAdd_;//投げる強さを管理したい
+	{
+		throwPower_ += throwPowerAdd_;//投げる強さを管理したい
 		if (throwPower_ > ballThrowMax_)
 		{
 			throwPower_ = ballThrowMax_;
@@ -80,6 +83,7 @@ void Ball::Update()
 			ballState_ = PITCH;
 		}
 		break;
+	}
 	case PITCH:
 	{
 		transform_.position_.z += speed_;
@@ -90,10 +94,7 @@ void Ball::Update()
 			ballState_ = THROW_END;
 		}
 		break;
-
 	}
-	
-
 	case THROW_END:
 	{
 		PinManager* pinManager = dynamic_cast<PinManager*>(FindObject("PinManager"));
@@ -104,18 +105,27 @@ void Ball::Update()
 		}
 		if (pinManager->IsMoving() == true)
 		{
-			
+
 		}
 		else
 		{
 			ballState_ = WAIT_SCORE;
 		}
 		break;
-	case WAIT_SCORE:
+	}
 
+	case WAIT_SCORE:
+	{
 		Stage* stage = dynamic_cast<Stage*>(FindObject("Stage"));
 
+		PinManager* pinManager = dynamic_cast<PinManager*>(FindObject("PinManager"));
+
 		if (stage == nullptr)
+		{
+			return;
+		}
+
+		if (pinManager == nullptr)
 		{
 			return;
 		}
@@ -135,14 +145,17 @@ void Ball::Update()
 				pinManager->Reset();
 				ballThrow_ = 2;
 			}
+
+			ballState_ = IDLE;
 		}
 
-		ballState_ = IDLE;
+
 		break;
-
 	}
 
 	}
+
+	
 	
 }
 

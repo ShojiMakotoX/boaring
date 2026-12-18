@@ -1,4 +1,5 @@
 #include <iostream>
+#include <DxLib.h>
 #include "Score.h"
 #include "PinManager.h"
 #include <cstring>
@@ -20,7 +21,9 @@ Score::Score(GameObject* parent)
 	ballRemain(2),
 	downPinCount_(0),
 	firstBallPins_(0),
-	secondBallPins_(0)
+	secondBallPins_(0),
+	PinCountMax_(0),
+	totalPins_(0)
 {
 }
 
@@ -38,7 +41,9 @@ void Score::Update()
 
 void Score::Draw()
 {
-	cout << "%d ピン" << endl;
+	DrawFormatString(20, 20, GetColor(255, 255, 255), "1球目: %d", firstBallPins_);
+	
+	
 }
 
 void Score::Release()
@@ -77,14 +82,10 @@ void Score::ScoreCount(GameObject* pTarget)
 	else if (ballRemain == 1)
 	{
 		secondBallPins_ = downPinCount_ - firstBallPins_;
-		ballRemain = ballRemain - 1;
+		ballRemain = 2;
 		totalPins_ = firstBallPins_ + secondBallPins_;
 	}
-	else if (ballRemain == 0)
-	{
-		
-		ballRemain = 2;
-	}
+	
 
 	
 	

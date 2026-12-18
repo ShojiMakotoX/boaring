@@ -56,9 +56,15 @@ void Stage::Update()
 	previousBallState_ = ballState;
 
 	//投げ終わった後にスコアの加算を
-	if (ballState == THROW_END)
+	if (ballState == WAIT_SCORE)
 	{
 		PinManager* pinManager = dynamic_cast<PinManager*>(FindObject("PinManager"));
+
+		if (pinManager == nullptr)
+		{
+			return;
+		}
+
 		if (!pinManager->IsMoving())
 		{
 			UpdateScore();
@@ -112,6 +118,11 @@ void Stage::CheckHitBall()
 	//ステージ側で当たり判定
 	Ball* ball = dynamic_cast<Ball*>(FindObject("Ball"));
 	PinManager* pinManager = dynamic_cast<PinManager*>(FindObject("PinManager"));
+
+	if (ball == nullptr || pinManager == nullptr)
+	{
+		return;
+	}
 
 	vector<Pin*> pins = pinManager->GetPins();
 
