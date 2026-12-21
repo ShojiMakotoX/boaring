@@ -29,6 +29,7 @@ void Stage::Initialize()
 	Instantiate<PinManager>(this);
 	Instantiate<Ball>(this);
 	Instantiate<Score>(this);
+	//こうすることで、ガーターを一つずつ生成可能
 	Instantiate<Gutter>(this,LEFT);
 	Instantiate<Gutter>(this,RIGHT);
 }
