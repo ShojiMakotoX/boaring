@@ -3,7 +3,8 @@
 
 Gutter::Gutter(GameObject* parent)
 	:GameObject(parent,"Gutter"),
-	hModelLeft_(-1)
+	hModelLeft_(-1),
+	hModelRight_(-1)
 {
 }
 
