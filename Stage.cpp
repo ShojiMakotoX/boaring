@@ -6,6 +6,7 @@
 #include "Engine\\SphereCollider.h"
 #include "PinManager.h"
 #include "Score.h"
+#include "Gutter.h"
 
 Stage::Stage(GameObject* parent)
 	:GameObject(parent,"Stage"),hModel_(-1),
@@ -28,6 +29,7 @@ void Stage::Initialize()
 	Instantiate<PinManager>(this);
 	Instantiate<Ball>(this);
 	Instantiate<Score>(this);
+	Instantiate<Gutter>(this);
 }
 
 void Stage::Update()
