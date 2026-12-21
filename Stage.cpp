@@ -29,8 +29,8 @@ void Stage::Initialize()
 	Instantiate<PinManager>(this);
 	Instantiate<Ball>(this);
 	Instantiate<Score>(this);
-	Instantiate<Gutter>(this);
-	Instantiate<Gutter>(this);
+	Instantiate<Gutter>(this,LEFT);
+	Instantiate<Gutter>(this,RIGHT);
 }
 
 void Stage::Update()

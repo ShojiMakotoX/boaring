@@ -176,10 +176,11 @@ private:
 
 
 //オブジェクトを作成するテンプレート
-template <class T>
-T* Instantiate(GameObject* pParent)
+template <class T,class... Args>
+T* Instantiate(GameObject* pParent,Args... args)
 {
-	T* pNewObject = new T(pParent);
+	//C++のパラメータパックを展開するときは、変数名の後ろに...を置く。
+	T* pNewObject = new T(pParent, args...);
 	if (pParent != nullptr)
 	{
 		pParent->PushBackChild(pNewObject);

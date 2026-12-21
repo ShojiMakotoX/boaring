@@ -26,12 +26,7 @@ public:
     
 
 private:
-    int hModelLeft_;
-    int hModelRight_;
-
-    Transform transformLeft_;
-    Transform transformRight_;
-
+    int hModel_;
 
     DIR gutterDir_;
 };
