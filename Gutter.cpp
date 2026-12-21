@@ -1,8 +1,9 @@
 #include "Gutter.h"
 #include "Engine\\Model.h"
+#include "Engine\\Collider.h"
 
-Gutter::Gutter(GameObject* parent)
-	:GameObject(parent,"Gutter"),
+Gutter::Gutter(GameObject* parent, DIR side)
+	:GameObject(parent, "Gutter"), gutterDir_(side),
 	hModelLeft_(-1),
 	hModelRight_(-1)
 {
@@ -25,6 +26,9 @@ void Gutter::Initialize()
 	//拡大・縮小についての設定
 	transformLeft_.scale_ =  { 1.0f,1.0f,1.0f };
 	transformRight_.scale_ = { 1.0f,1.0f,1.0f };
+
+	BoxCollider* collisionLeft = new BoxCollider(XMFLOAT3(-3.5f, 0.0f, 0.0f), XMFLOAT3(1.0f,1.0f,20.0f));
+	BoxCollider* collisionRight = new BoxCollider(XMFLOAT3(3.5f, 0.0f, 0.0f), XMFLOAT3(1.0f, 1.0f, 20.0f));
 
 	
 

@@ -1,10 +1,18 @@
 #pragma once
 #include "Engine\\GameObject.h"
+
+enum DIR
+{
+    LEFT,
+    RIGHT,
+    DIR_MAX
+};
+
 class Gutter :
     public GameObject
 {
 public:
-    Gutter(GameObject* parent);
+    Gutter(GameObject* parent,DIR side);
     ~Gutter();
     void Initialize()override;
     void Update()override;
@@ -23,5 +31,8 @@ private:
 
     Transform transformLeft_;
     Transform transformRight_;
+
+
+    DIR gutterDir_;
 };
 

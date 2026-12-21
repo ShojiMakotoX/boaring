@@ -30,6 +30,7 @@ void Stage::Initialize()
 	Instantiate<Ball>(this);
 	Instantiate<Score>(this);
 	Instantiate<Gutter>(this);
+	Instantiate<Gutter>(this);
 }
 
 void Stage::Update()
