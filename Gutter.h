@@ -15,7 +15,13 @@ public:
     XMFLOAT3 rotate_;
     XMFLOAT3 scale_;
 
+    
+
 private:
-    int hModel_;
+    int hModelLeft_;
+    int hModelRight_;
+
+    Transform transformLeft_;
+    Transform transformRight_;
 };
 
