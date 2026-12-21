@@ -36,8 +36,12 @@ private:
     //何ボール目かを示す
     int BallX_;
     int BallY_;
+    //ピンが倒れた合計を示す
+    int PinX_;
+    int PinY_;
 
     Text scoreText_;
+    Text pinText_;
 
 };
 
