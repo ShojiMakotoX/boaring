@@ -22,7 +22,12 @@ Score::Score(GameObject* parent)
 	firstBallPins_(0),
 	secondBallPins_(0),
 	PinCountMax_(0),
-	totalPins_(0)
+	totalPins_(0),
+	scoreText_(),
+	FrameX_(0),
+	FrameY_(0),
+	BallX_(0),
+	BallY_(0)
 {
 }
 
@@ -32,10 +37,13 @@ Score::~Score()
 
 void Score::Initialize()
 {
-	
-	numberTransform_.position_ = { 0.0f,0.0f,0.0f };
-	numberTransform_.scale_ = { 1.0f,1.0f,1.0f };
 
+	scoreText_.Initialize();
+	FrameX_ = 20;
+	FrameY_ = 20;
+	BallX_ = 200;
+	BallY_ = 20;
+	
 	
 }
 
@@ -45,11 +53,11 @@ void Score::Update()
 
 void Score::Draw()
 {
-	
+	scoreText_.Draw(FrameX_,FrameY_, "FRAME");
+	scoreText_.Draw(FrameX_ + 100, FrameY_, Frame_);
 
-	
-	
-	
+	scoreText_.Draw(BallX_, BallY_, "BALL");
+
 }
 
 void Score::Release()

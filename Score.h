@@ -15,6 +15,8 @@ public:
     void ScoreCount(GameObject* pTarget);
 
     
+
+    
 private:
     int score_;//スコア（得点を加算していくもの）
     int highscore_;//ハイスコア（2回目以降に役立つ）
@@ -28,8 +30,14 @@ private:
     int secondBallPins_;//2回目で倒れたピンの数
     int totalPins_;//フレームごとのピンの合計
    
+    //何フレーム目かを示す
+    int FrameX_;
+    int FrameY_;
+    //何ボール目かを示す
+    int BallX_;
+    int BallY_;
 
-    Transform numberTransform_;//表示位置を管理する
+    Text scoreText_;
 
 };
 
