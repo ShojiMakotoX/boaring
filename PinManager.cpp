@@ -28,15 +28,15 @@ void PinManager::Initialize()
 		}
 		if (i == 1)
 		{
-			pin->SetPosition(XMFLOAT3(0.6f, 0.0f, 1.0f));
+			pin->SetPosition(XMFLOAT3(0.5f, 0.0f, 1.0f));
 		}
 		if (i == 2)
 		{
-			pin->SetPosition(XMFLOAT3(-0.6f, 0.0f, 1.0f));
+			pin->SetPosition(XMFLOAT3(-0.5f, 0.0f, 1.0f));
 		}
 		if (i == 3)
 		{
-			pin->SetPosition(XMFLOAT3(-1.2f, 0.0f, 2.0f));
+			pin->SetPosition(XMFLOAT3(-1.0f, 0.0f, 2.0f));
 		}
 		if (i == 4)
 		{
@@ -44,23 +44,23 @@ void PinManager::Initialize()
 		}
 		if (i == 5)
 		{
-			pin->SetPosition(XMFLOAT3(1.2f, 0.0f, 2.0f));
+			pin->SetPosition(XMFLOAT3(1.0f, 0.0f, 2.0f));
 		}
 		if (i == 6)
 		{
-			pin->SetPosition(XMFLOAT3(-1.8f, 0.0f, 3.0f));
+			pin->SetPosition(XMFLOAT3(-1.5f, 0.0f, 3.0f));
 		}
 		if (i == 7)
 		{
-			pin->SetPosition(XMFLOAT3(-0.6f, 0.0f, 3.0f));
+			pin->SetPosition(XMFLOAT3(-0.5f, 0.0f, 3.0f));
 		}
 		if (i == 8)
 		{
-			pin->SetPosition(XMFLOAT3(0.6f, 0.0f, 3.0f));
+			pin->SetPosition(XMFLOAT3(0.5f, 0.0f, 3.0f));
 		}
 		if (i == 9)
 		{
-			pin->SetPosition(XMFLOAT3(1.8f, 0.0f, 3.0f));
+			pin->SetPosition(XMFLOAT3(1.5f, 0.0f, 3.0f));
 		}
 		
 		pin->SaveInitialPosition();
