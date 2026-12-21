@@ -18,6 +18,7 @@ Score::Score(GameObject* parent)
 	pins(-1),
 	isHit_(false),
 	ballRemain(0),
+	ballCount_(0),
 	downPinCount_(0),
 	firstBallPins_(0),
 	secondBallPins_(0),
@@ -42,6 +43,7 @@ void Score::Initialize()
 {
 	Frame_ = 1;
 	ballRemain = 2;
+	ballCount_ = 1;
 
 	scoreText_.Initialize();
 	pinText_.Initialize();
@@ -65,7 +67,7 @@ void Score::Draw()
 	scoreText_.Draw(FrameX_ + 100, FrameY_, Frame_);
 
 	scoreText_.Draw(BallX_, BallY_, "BALL");
-	scoreText_.Draw(BallX_+100, BallY_,ballRemain);
+	scoreText_.Draw(BallX_+100, BallY_,ballCount_);
 
 	pinText_.Draw(PinX_,PinY_, "TOTAL");
 	pinText_.Draw(PinX_+100, PinY_, totalPins_);
@@ -105,6 +107,7 @@ void Score::ScoreCount(GameObject* pTarget)
 	{
 		firstBallPins_ = downPinCount_;
 		ballRemain = ballRemain - 1;
+		ballCount_ = ballCount_ + 1;
 
 	}
 	else if (ballRemain == 1)
@@ -114,6 +117,7 @@ void Score::ScoreCount(GameObject* pTarget)
 		totalPins_ += firstBallPins_ + secondBallPins_;
 
 		Frame_ = Frame_ + 1;
+		ballCount_ = 1;
 	}
 	
 
