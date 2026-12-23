@@ -2,6 +2,11 @@
 #include "Engine\\Model.h"
 #include "Engine\\Collider.h"
 
+/// <summary>
+/// ガーターの仕組み。
+/// </summary>
+/// <param name="parent"></param>
+/// <param name="side"></param>
 Gutter::Gutter(GameObject* parent, DIR side)
 	:GameObject(parent, "Gutter"), gutterDir_(side)
 {
@@ -28,10 +33,6 @@ void Gutter::Initialize()
 
 	BoxCollider* collision = new BoxCollider(XMFLOAT3(0.0f, 0.0f, 0.0f), XMFLOAT3(1.0f,1.0f,20.0f));
 	AddCollider(collision);
-
-
-	
-
 }
 
 void Gutter::Update()

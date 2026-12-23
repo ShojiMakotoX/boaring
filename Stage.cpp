@@ -8,6 +8,11 @@
 #include "Score.h"
 #include "Gutter.h"
 
+/// <summary>
+/// ステージ（レーン）についての情報をここに記入する
+/// </summary>
+/// <param name="M.Shoji"></param>
+
 Stage::Stage(GameObject* parent)
 	:GameObject(parent,"Stage"),hModel_(-1),
 	position_{ 0.0f,0.0f,0.0f },
